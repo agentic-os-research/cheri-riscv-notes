@@ -1,0 +1,61 @@
+# Sources manifest for the monitoring pipeline.
+# Each source has: id, type, query/url, cadence, default_topic, notes.
+# This is a DESIGN artifact (Phase 10); wire up to a scout agent later.
+
+version: 1
+
+arxiv:
+  - id: arxiv-cheri
+    query: 'all:CHERI AND (cat:cs.CR OR cat:cs.AR OR cat:cs.PL)'
+    cadence: daily
+    notes: primary academic firehose; filter false-positives (CHERI = other acronyms)
+  - id: arxiv-capability-hw
+    query: 'abs:"capability" AND abs:"memory safety" AND cat:cs.AR'
+    cadence: weekly
+
+github:
+  # Poll orgs/repos for releases, tags, and notable commits.
+  orgs:
+    - CTSRD-CHERI          # cheribsd, llvm-project, sail-cheri-riscv, cheribuild, qemu, cores
+    - CHERIoT-Platform     # cheriot-rtos, cheriot-sail, cheriot-ibex
+    - microsoft            # filter to cheriot-* repos
+    - lowRISC              # ibex, and CHERI forks
+  repos:
+    - CTSRD-CHERI/cheribsd
+    - CTSRD-CHERI/llvm-project
+    - CTSRD-CHERI/sail-cheri-riscv
+    - CTSRD-CHERI/cheri-exercises
+    - CHERIoT-Platform/cheriot-rtos
+  cadence: daily
+  watch: [releases, tags, README, docs]
+
+rss_blogs:
+  - id: msrc-cheriot
+    url: 'https://msrc.microsoft.com/blog/tags/cheri/'   # verify URL (Phase 7/10)
+    cadence: weekly
+  - id: cheri-alliance
+    url: 'https://cheri-alliance.org/'                    # verify URL
+    cadence: weekly
+  - id: dsbd
+    url: 'https://www.dsbd.tech/'                         # verify URL
+    cadence: weekly
+  - id: codasip-blog
+    url: 'https://codasip.com/blog/'                      # filter to CHERI posts
+    cadence: weekly
+
+conferences:
+  # Manually-tracked CFPs/proceedings to sweep each cycle.
+  - id: usenix-security
+  - id: ieee-sp
+  - id: acm-ccs
+  - id: ndss
+  - id: risc-v-summit
+  - id: asplos
+  - id: micro-isca-hpca   # architecture venues
+  - id: plarch-hasp       # hardware-and-arch-for-security workshops
+
+# Practitioner / non-academic (for talk & zine variants)
+practitioner:
+  - id: defcon-media
+  - id: blackhat-archives
+  - id: phrack            # historical + potential publication target

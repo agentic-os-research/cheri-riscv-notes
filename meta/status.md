@@ -1,0 +1,160 @@
+# Status (living)
+
+_Last updated: **2026-11-27**._
+
+## Current state
+- **Phases 0–8: COMPLETE; Phase 9 SoK scaffold: COMPLETE; submission readiness: OPEN** — the
+  scaffold, research corpus, CHERI-RISC-V deep dive, comparative expansion, and SoK
+  scaffolding/draft are checked in.
+- **Checked-in corpus:** **18** wiki Markdown pages, **303** BibTeX entries in
+  `references/references.bib` as the complete canonical reference inventory, **6** curated
+  annotated reference-view Markdown files, and **7** SoK Markdown files. The six views are not
+  guaranteed to be one-to-one synchronized with the BibTeX inventory.
+- **Comparative and historical expansion: COMPLETE** — five research sweeps added pages 11–15:
+  - **11 Arm-Morello** — Arm-CHERI/Morello deep dive + Morello-vs-CHERI-RISC-V comparison.
+  - **12 Capabilities-in-Practice** — Unix fds, Capsicum, Plan 9, ocap, seL4/Fuchsia; caps vs ACLs.
+  - **13 Design-Space** — memory tagging (MTE/vMTE, SPARC ADI) first-class, C3, PAC, SFI/Wasm, CFI,
+    temporal allocators, DIFC/cap-OS, TEEs-as-peer, speculation frontier.
+  - **14 Assurance-Lineage** — Ware→Anderson→BLP→Biba→TCSEC→CC; type enforcement (Boebert→LOCK→DTE→
+    SELinux) as the third access-control axis; RBAC/ABAC; covert channels; NCSC/NISSC/DOCKMASTER.
+  - **15 Secure-Hardware-Lineage** — historical tagged and capability architectures, including why
+    prominent designs did not flourish.
+- **Phase 9 SoK scaffold: COMPLETE; submission readiness: OPEN** — `sok/draft.md`, answered
+  research questions, gap analysis and agenda, outline, venue notes, taxonomy, and a
+  representative related-work matrix are present. The draft uses capabilities,
+  ACLs/MAC, and type enforcement as orthogonal access-control paradigms and treats memory tagging as
+  a separate design-space axis; the reference expansion includes the *Information Integrity* survey
+  (`harley2021integrity`).
+- **Phase 10 agentic monitoring pipeline: DESIGN ONLY / UNIMPLEMENTED** — checked-in artifacts cover
+  sources, schema, filtering, and orchestration options, but no discovery worker, state store,
+  triage flow, exporter, or scheduled pipeline is implemented. `automation/build-wiki.mjs` and the
+  dependency-free corpus validator are repository maintenance tools, not the Phase 10 pipeline.
+- **Repository validation: ACTIVE ON `main`** — `automation/validate-corpus.mjs` plus
+  `.github/workflows/validate.yml` validate Markdown links, citekey resolution against
+  `references/references.bib`, and wiki generation on every push and pull request.
+- **Phase 11 metadata/citation-quality consolidation: OPEN** — this phase is now scoped to resolving
+  DOI, venue, pagination, primary-source URL, annotation, and cross-index consistency issues in the
+  existing corpus, rather than creating the bibliography.
+
+## Coverage snapshot
+| Area | Wiki page | State |
+| --- | --- | --- |
+| Home/navigation | Home | **present** |
+| Overview | 00 | **populated (cited)** |
+| Foundations | 01 | **populated (cited)** |
+| Architecture | 02 | **populated (cited)** |
+| CHERI-RISC-V ⭐ | 03 | **populated (cited)** |
+| Software | 04 | **populated (cited)** |
+| Formal | 05 | **populated (cited)** |
+| Security | 06 | **populated (cited)** |
+| Hardware | 07 | **populated (cited)** |
+| Industry | 08 | **populated (cited)** |
+| CHERIoT | 09 | **populated (cited)** |
+| Glossary | 10 | **expanded with comparative and secure-hardware terms** |
+| Arm-Morello | 11 | **populated (cited)** |
+| Capabilities-in-Practice | 12 | **populated (cited)** |
+| Design-Space | 13 | **populated (cited)** |
+| Assurance-Lineage | 14 | **populated (cited)** |
+| Secure-Hardware-Lineage | 15 | **populated (cited)** |
+| Timeline | 90 | **cited** |
+
+## Missing / not-yet-retrieved documents
+> Living list per project convention. Grouped by phase/sweep; no numeric total is asserted because
+> entries vary between missing documents, unresolved metadata fields, and known evidence gaps.
+
+**Foundations (Phase 1) — DOI/metadata to confirm before submission:**
+- IBM System/38: the ISCA'81 paper is now verified (`houdek1981system38`) and complemented by
+  `berstis1980security` + `soltis1996inside`; the Soltis 1981 *IBM Systems Journal* article
+  (`soltis1981architecture`) issue/pages still to reconcile.
+- Publisher-deposited DOI metadata confirms the current records for `dennis1966programming`,
+  `needham1977cambridge`, and `nagarakatte2014watchdoglite`; it also identified and corrected
+  wrong DOI links for `carter1994hardware`, `fabry1974capability`, `hardy1985keykos`,
+  `witchel2002mondrian`, `nagarakatte2010cets`, `nagarakatte2012watchdog`,
+  `duck2016heap`, `oleksenko2018intel`, and `lampson1971protection`, as well as
+  the wrong second author of `nagarakatte2009softbound`.
+  These are local proposed corrections awaiting the human citation-review gate before
+  integration.
+- DOI conflict still to verify: `neumann1972plessey`.
+- `collins1974protection` — the DOI registry associates the indexed title with a Graham
+  1967/1968 paper rather than the claimed Collins 1974 source. The record has no DOI and is
+  marked **UNVERIFIED / do not cite** pending primary-source verification; the Plessey wiki
+  claim no longer relies on it.
+- Not-yet-added but in-scope: CapROS (Landau 2006), Coyotos (Shapiro 2007),
+  Wulf et al. *HYDRA/C.mmp* book (1981).
+
+**Architecture (Phase 2):**
+- _Resolved (2026-10-20):_ CHERI ISA tech reports **v6 and earlier** are now catalogued (`watson2017isav6` `UCAM-CL-TR-907`, `watson2016isav5` `TR-891`, `watson2015isav4` `TR-876`, `watson2014isav3` `TR-864`, `watson2014isav1` `TR-850`), along with Cambridge PhD dissertations (`woodruff2014risc`, `joannou2019high`, `richardson2020complete`, `xia2021capability`, `gutstein2022memory`, `almatary2022cheri`, `memarian2023cerberus`, `rugg2023efficient`).
+
+**Secure-hardware lineage sweep (page 15):**
+- **Elbrus-1/2** (Babayan/ITMiVT) primary architecture paper — Soviet Burroughs-influenced tagged
+  secure architecture; not indexed in DBLP, no verifiable primary citation yet (covered in wiki/15
+  prose only).
+- Verified public PDF/URL for the **iAPX 432 GDP Architecture Reference Manual** (`intel1981iapx`
+  is catalogued but lacks a confirmed online copy; low priority — Organick 1983 + Colwell
+  post-mortems cover the 432).
+
+**CHERI-RISC-V (Phase 3):**
+- _Resolved (2026-10-20):_ CheriFreeRTOS public repo (`ctsrd_freertos`, `CTSRD-CHERI/FreeRTOS-Mirror` `cheri` branch `cb71253`), `CTSRD-CHERI/RVBS` status (`ctsrd_rvbs`, commit `36faa68`, BSV RV32/64IMC+Sv32/PMP spec with CHERI listed as TODO), and `lowRISC/cva6-cheri` default branch SHA (`0c7b3ad`, plus `cheribuild` branch `cva6-rvy-0910`) are now documented.
+- (Confirmed absent: no CHERI Rocket/BOOM core.)
+
+**Formal (Phase 5):**
+- _Resolved (2026-10-20):_ Zaliva et al., *Formal Mechanised Semantics of CHERI C* (ASPLOS 2024, `zaliva2024formal`, DOI `10.1145/3617232.3624859`) and the Cerise JACM extended version (`georges2024cerise_jacm`, J. ACM 71(1), Feb 2024, DOI `10.1145/3623510`) are now catalogued alongside RTL verification (`duqueanton2024vericheri`, `ploix2025comprehensive`, `rosemeyer2025formal`) and attestation logic (`rousseau2026cerisier`).
+
+**Industry (Phase 7):**
+- _Resolved (2026-10-20):_ SCI ICENI first silicon availability is confirmed (Mar 2026, `cheriot_first_silicon2026`), Codasip X730 empirical evaluation is catalogued (`gao2026efficient`), and the UKRI CHERI Research Centre (`ukri2025cheri_centre`) and CHERI Alliance Q1 2026 ecosystem assessment (`cheri_alliance2026assessment`) are recorded.
+- Still open: CHERI Alliance exact pre-launch formation date; DSbD TAP/Digital Catapult individual cohort reports.
+
+**CHERIoT (Phase 8):**
+- _Resolved (2026-10-20):_ CHERIoT RTOS **SOSP 2025** paper (`amar2025cheriot_rtos`, DOI `10.1145/3731569.3764844`), CHERIoT ISA v1.0 release (`cheriotisa`), RV32E-vs-RV32IMAC base profiles, and `cheriot-kudu` purpose (`cheriot_kudu`, configurable 4/5/6-stage dual-issue RV32IMAC+CHERIoT MCU core) are now catalogued.
+
+**Metadata / citation quality (Phase 11):**
+- _Resolved (2026-10-20):_ `joannou2024testrig` DOI (`10.1109/MDAT.2023.3262741`, pp. 40–49) and publisher-deposited DOIs/page ranges for `xia2019cherivoke` (`10.1145/3352460.3358288`, pp. 545–557) and `filardo2020cornucopia` (`10.1109/SP40000.2020.00098`, pp. 608–625) are verified and updated.
+
+**Arm-Morello comparative sweep:**
+- Arm+Google "Morello for Android" whitepaper — no standalone doc; only Arm Community blog + Linaro video.
+- Dedicated CHERI-RISC-V-vs-Morello *encoding* comparison paper — none exists (distributed across
+  TR-951, TR-987, `sewell2021formal_arch`).
+- Transient-execution / Meltdown-CF attacks on **real Morello silicon** — unstudied publicly
+  (existing work uses CHERI-Toooba on RISC-V FPGA).
+- DSbD Mid-Term report 2023 full text — not yet extracted.
+
+**Capabilities-in-practice sweep:**
+- Peer-reviewed SoK comparing capabilities vs ACLs vs RBAC with POLA/ambient-authority framing — none
+  single-source; synthesise `miller2003capmyths` + `hardy1988confused` + `levy1984capability`.
+- Peer-reviewed paper on Linux **Landlock** or OpenBSD **pledge/unveil** — none (docs/talks only).
+- Peer-reviewed Google **Caja** paper — not located (may be workshop).
+- CHERI + **seL4** joint positioning paper — experimental `CHERI-seL4` / `CHERI-Microkit` release and RFC are now catalogued (`cheri_sel4`), but no peer-reviewed paper exists yet.
+
+**Design-space / pathways sweep:**
+- **vMTE** formal citation — *not* a canonical Arm feature name (informal shorthand for MTE in
+  virtualized/guest-VM envs); arXiv:2112.12406 suggested but **UNVERIFIED**.
+- gVisor "Process Kernel" paper (USENIX ATC 2020) — USENIX page 404s; authorship uncertain; not staged.
+- "Understanding Fuchsia Security" (arXiv:2108.04183) — not verified; using fuchsia.dev docs instead.
+
+**Historical government/standards sweep:**
+- Bell-LaPadula MTR-2547 **Vol II** DTIC accession — conflicting (AD0771543 vs AD0770553); DTIC
+  rate-limited. Vol I (AD0770768) and 1976 MTR-2997 (ADA023588) confirmed.
+- **CSC-STD-001-83** (original 1983 Orange Book) open-access URL — existence verified, stable URL
+  uncertain; 1985 DoD 5200.28-STD text confirmed.
+- Karger-Schell 1974 archive.org mirror 404s; DTIC ADA003326 / NIST karg74.pdf are the working cites.
+
+**NCSC/NISSC proceedings sweep:**
+- **18th NISSC (1995) — complete digital void:** no archived files; `badger1995dte` (DTE-for-UNIX,
+  the key TE→SELinux bridge) cannot be fetched online — needs physical/DTIC copy.
+- 7th DoD/NBS CSC (1984) ToC — `hardy1984ksos` etc. rest on a single web-search ToC; verify vs 22 MB PDF.
+- `gnosis1980seminar` (3rd DoD Seminar, 1980) exact title/authors/pages — needs the scanned 7 MB PDF.
+
+## Open decisions
+1. **Hosting** — GitHub *wiki* vs in-repo `wiki/` (currently kept both-compatible).
+2. **Automation orchestration tech** — choose an implementation approach if Phase 10 is activated
+   (see [../automation/design.md](../automation/design.md)).
+
+## Publishing & provenance
+- **Repository:** [`agentic-os-research/cheri-riscv-notes`](https://github.com/agentic-os-research/cheri-riscv-notes),
+  with `main` as the default branch.
+- **License:** original prose, annotations, taxonomy, and structure are licensed under
+  **CC BY 4.0**, and code/automation scripts under **GPL-3.0-only** (see
+  [`../LICENSE`](../LICENSE), [`../LICENSE-CODE`](../LICENSE-CODE),
+  [`../LICENSE-NOTES.md`](../LICENSE-NOTES.md), and [decisions.md](decisions.md) D5).
+- **Wiki:** the in-repo [`wiki/`](../wiki/) tree is the source of truth; `automation/build-wiki.mjs`
+  generates a GitHub Wiki-compatible copy when needed.
