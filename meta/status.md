@@ -1,12 +1,12 @@
 # Status (living)
 
-_Last updated: **2026-11-27**._
+_Last updated: **2026-12-16**._
 
 ## Current state
 - **Phases 0–8: COMPLETE; Phase 9 SoK scaffold: COMPLETE; submission readiness: OPEN** — the
   scaffold, research corpus, CHERI-RISC-V deep dive, comparative expansion, and SoK
   scaffolding/draft are checked in.
-- **Checked-in corpus:** **18** wiki Markdown pages, **303** BibTeX entries in
+- **Checked-in corpus:** **18** wiki Markdown pages, **318** BibTeX entries in
   `references/references.bib` as the complete canonical reference inventory, **6** curated
   annotated reference-view Markdown files, and **7** SoK Markdown files. The six views are not
   guaranteed to be one-to-one synchronized with the BibTeX inventory.
@@ -109,6 +109,18 @@ _Last updated: **2026-11-27**._
 
 **Metadata / citation quality (Phase 11):**
 - _Resolved (2026-10-20):_ `joannou2024testrig` DOI (`10.1109/MDAT.2023.3262741`, pp. 40–49) and publisher-deposited DOIs/page ranges for `xia2019cherivoke` (`10.1145/3352460.3358288`, pp. 545–557) and `filardo2020cornucopia` (`10.1109/SP40000.2020.00098`, pp. 608–625) are verified and updated.
+- _Added (2026-12-16):_ 15 discovery candidates approved by the responsible human under gate D4
+  are in a dated block at the end of `references/references.bib`. claude-opus-5.5 (GitHub
+  Copilot CLI) checked their metadata against arXiv and, for `bramley2023allocator` and
+  `park2023cheric`, Crossref; human review of the entries is pending. Provisional CHERI-RISC-V
+  relevance, AI-assigned from abstracts and full text and calibrated to existing curated rows:
+  **3** `almatary2022compartos`, `schmitz2026gem5`, `schreyer2026fault`; **2**
+  `chen2026retrofitting`; **1** `alhindi2025chericake`, `bramley2023allocator`,
+  `elkorashy2020capableptrs`, `ferraro2025network`, `huyghebaert2020uninitialized`,
+  `kressel2023tradeoffs`, `lowther2023bytecode`, `park2023cheric`, `ruchlejmer2024rewind`,
+  `yu2023capstone`; **0** `safronov2024iot`. Still open: topical placement, curated-view rows,
+  published-version checks for the six `[UNVERIFIED]` venue notes, and surfacing the R ≥ 2
+  entries in [`wiki/03-CHERI-RISC-V.md`](../wiki/03-CHERI-RISC-V.md).
 
 **Arm-Morello comparative sweep:**
 - Arm+Google "Morello for Android" whitepaper — no standalone doc; only Arm Community blog + Linaro video.

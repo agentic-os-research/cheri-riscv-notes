@@ -83,10 +83,10 @@ current phase, coverage, and the running **missing-documents** list.
 
 This knowledge base was researched and written with AI assistance in GitHub Copilot CLI,
 under human direction. Most 2026 maintenance used gpt-5.6-sol; claude-opus-5.5 added the
-November 2026 references; other models, some unlisted, helped with updates, reviews, and
-mechanical work. The original corpus predates these records. No reference enters the
-bibliography without human approval, and known metadata and verification gaps are tracked
-in [`meta/status.md`](meta/status.md). Human review: partial.
+November and December 2026 references; other models, some unlisted, helped with updates,
+reviews, and mechanical work. The original corpus predates these records. No reference
+enters the bibliography without human approval, and known metadata and verification gaps
+are tracked in [`meta/status.md`](meta/status.md). Human review: partial.
 
 ## Disclaimer & license
 

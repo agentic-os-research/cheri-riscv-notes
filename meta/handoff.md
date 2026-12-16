@@ -1,6 +1,6 @@
 # Handoff & Maintenance Guide
 
-- **As of:** 2026-12-15
+- **As of:** 2026-12-16
 - **Repository:** [`agentic-os-research/cheri-riscv-notes`](https://github.com/agentic-os-research/cheri-riscv-notes)
 - **Default branch:** `main`
 - **Status:** Maintained as part of [agentic-os-research](https://github.com/agentic-os-research).
@@ -8,8 +8,9 @@
   by the maintainer and is not part of this repository. Contributor and Copilot guidance is in
   [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and
   [`../.github/copilot-instructions.md`](../.github/copilot-instructions.md).
-- **Exact next action:** Continue Phase 11 consolidation (below) and review candidate references
-  proposed by discovery, keeping gate D4 before any reference enters
+- **Exact next action:** Continue Phase 11 consolidation (below), starting with the 15 discovery
+  references approved on 2026-12-16 (see [`status.md`](status.md)), and review further candidate
+  references proposed by discovery, keeping gate D4 before any reference enters
   `references/references.bib`. Pushing and publication remain the responsible human's decisions.
 
 This briefing is the entry point for maintaining and extending the corpus. Use
@@ -20,7 +21,7 @@ project guardrails.
 ## Durable project state
 
 - `wiki/`: **18** checked-in wiki pages (source of truth).
-- `references/references.bib`: **303** BibTeX entries forming the complete canonical reference
+- `references/references.bib`: **318** BibTeX entries forming the complete canonical reference
   inventory.
 - `references/`: **6** checked-in curated annotated views:
   `papers.md`, `talks-videos.md`, `blogs-articles.md`, `repos-tools.md`,
