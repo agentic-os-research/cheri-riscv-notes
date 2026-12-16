@@ -5,6 +5,12 @@ Welcome. This wiki organizes the CHERI research and engineering landscape, with 
 focus on **CHERI-RISC-V**. It is built to be both a practical reference and the working
 corpus for an academic SoK / literature review.
 
+It is also an exercise in agentic systems engineering: producing and maintaining an SoK with
+AI agents working under human direction, where a human approves every reference before it
+enters the bibliography. To see how, start with
+[How this was made](../README.md#how-this-was-made) in the main repository; the
+[handoff briefing](../meta/handoff.md) describes the working process.
+
 ## Table of contents
 
 **Core**

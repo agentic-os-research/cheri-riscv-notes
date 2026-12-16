@@ -70,8 +70,9 @@ find ../wiki-build -maxdepth 1 -name '*.md' -delete
 #    optional and defaults to agentic-os-research/cheri-riscv-notes.
 node automation/build-wiki.mjs ../wiki-build <owner>/<repo>
 
-# 3. Commit and push.
-cd ../wiki-build && git add -A && git commit -qm "Publish wiki"
+# 3. Commit and push, naming the main-repo commit the copy was generated from.
+src="$(git rev-parse --short HEAD)"
+cd ../wiki-build && git add -A && git commit -qm "Publish wiki from main at $src"
 git push origin HEAD:master
 ```
 
@@ -91,10 +92,11 @@ current phase, coverage, and the running **missing-documents** list.
 This knowledge base was researched and written with AI assistance in GitHub Copilot CLI,
 under human direction. Most 2026 maintenance used gpt-5.6-sol; claude-opus-5.5 added the
 November and December 2026 references; claude-fable-5.2 published the generated GitHub wiki
-in December 2026; other models, some unlisted, helped with updates, reviews, and mechanical
-work. The original corpus predates these records. No reference enters the bibliography
-without human approval, and known metadata and verification gaps are tracked in
-[`meta/status.md`](meta/status.md). Human review: partial.
+in December 2026 and wrote the note on agentic engineering in its introduction; other models,
+some unlisted, helped with updates, reviews, and mechanical work. The original corpus
+predates these records. No reference enters the bibliography without human approval, and
+known metadata and verification gaps are tracked in [`meta/status.md`](meta/status.md).
+Human review: partial.
 
 ## Disclaimer & license
 

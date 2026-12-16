@@ -22,8 +22,9 @@ project guardrails.
 
 - `wiki/`: **18** checked-in wiki pages (source of truth).
 - GitHub wiki: <https://github.com/agentic-os-research/cheri-riscv-notes/wiki>, a generated copy
-  of `wiki/`, last published on 2026-12-16 from `main` at `2d99058`. It is stale whenever
-  `wiki/` on `main` has changed since then.
+  of `wiki/`, published since 2026-12-16. Each publication commit in the wiki repository names
+  the `main` commit it was generated from; the wiki is stale whenever `wiki/` on `main` has
+  changed since that commit.
 - `references/references.bib`: **318** BibTeX entries forming the complete canonical reference
   inventory.
 - `references/`: **6** checked-in curated annotated views:

@@ -171,6 +171,7 @@ _Last updated: **2026-12-16**._
   [`../LICENSE-NOTES.md`](../LICENSE-NOTES.md), and [decisions.md](decisions.md) D5).
 - **Wiki:** the in-repo [`wiki/`](../wiki/) tree is the source of truth. The
   [GitHub wiki](https://github.com/agentic-os-research/cheri-riscv-notes/wiki) is a copy generated
-  by `automation/build-wiki.mjs`, last published on 2026-12-16 from `main` at `2d99058` (18 pages
-  plus sidebar and footer). Republish after `wiki/` changes reach `main`, following
+  by `automation/build-wiki.mjs`, published since 2026-12-16 (18 pages plus sidebar and footer).
+  Each publication commit in the wiki repository names the `main` commit it was generated from.
+  Republish after `wiki/` changes reach `main`, following
   "Maintaining the GitHub wiki" in [`../README.md`](../README.md).
