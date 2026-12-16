@@ -49,30 +49,37 @@ curated annotated views, not a guaranteed one-to-one synchronized inventory.
 
 ## Maintaining the GitHub wiki
 
-The in-repo [`wiki/`](wiki/Home.md) is the **source of truth**. Before committing corpus changes
-or preparing a GitHub Wiki copy, run the dependency-free local validator:
+The in-repo [`wiki/`](wiki/Home.md) is the **source of truth**. The
+[GitHub wiki](https://github.com/agentic-os-research/cheri-riscv-notes/wiki) is a generated copy
+of it. Before committing corpus changes or preparing a GitHub Wiki copy, run the dependency-free
+local validator:
 
 ```sh
 node automation/validate-corpus.mjs
 ```
 
-To republish after editing pages under `wiki/`:
+To republish after page edits under `wiki/` reach `main`:
 
 ```sh
-# 1. Generate the wiki copy (rewrites links for the wiki repo). The owner/repo slug is
+# 1. Clone the wiki repo (its branch is 'master') and clear the old pages, so that pages
+#    renamed or removed under wiki/ do not linger.
+git clone https://github.com/<owner>/<repo>.wiki.git ../wiki-build
+find ../wiki-build -maxdepth 1 -name '*.md' -delete
+
+# 2. Generate the wiki copy (rewrites links for the wiki repo). The owner/repo slug is
 #    optional and defaults to agentic-os-research/cheri-riscv-notes.
 node automation/build-wiki.mjs ../wiki-build <owner>/<repo>
 
-# 2. Push it to the <repo>.wiki.git repo (wiki branch is 'master').
-cd ../wiki-build && git init -q && git add -A && git commit -qm "Publish wiki"
-git remote add origin https://github.com/<owner>/<repo>.wiki.git
-git push --force origin HEAD:master
+# 3. Commit and push.
+cd ../wiki-build && git add -A && git commit -qm "Publish wiki"
+git push origin HEAD:master
 ```
 
 - The generator strips `.md` from intra-wiki links and rewrites cross-directory links (e.g.
-  `../references/…`) to absolute links into the main repo; it also emits `_Sidebar.md` / `_Footer.md`.
+  `../references/…`) to absolute links into the main repo's `main` branch, so generate from a
+  tree that matches `main`; it also emits `_Sidebar.md` / `_Footer.md`.
 - If a hosted Wiki is enabled, it must be **initialized once via the web UI** (Wiki tab →
-  *Create the first page* → *Save*) before the first `git push` is accepted.
+  *Create the first page* → *Save*) before its repo can be cloned or pushed to.
 
 ## Status
 
@@ -83,10 +90,11 @@ current phase, coverage, and the running **missing-documents** list.
 
 This knowledge base was researched and written with AI assistance in GitHub Copilot CLI,
 under human direction. Most 2026 maintenance used gpt-5.6-sol; claude-opus-5.5 added the
-November and December 2026 references; other models, some unlisted, helped with updates,
-reviews, and mechanical work. The original corpus predates these records. No reference
-enters the bibliography without human approval, and known metadata and verification gaps
-are tracked in [`meta/status.md`](meta/status.md). Human review: partial.
+November and December 2026 references; claude-fable-5.2 published the generated GitHub wiki
+in December 2026; other models, some unlisted, helped with updates, reviews, and mechanical
+work. The original corpus predates these records. No reference enters the bibliography
+without human approval, and known metadata and verification gaps are tracked in
+[`meta/status.md`](meta/status.md). Human review: partial.
 
 ## Disclaimer & license
 

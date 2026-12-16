@@ -21,6 +21,9 @@ project guardrails.
 ## Durable project state
 
 - `wiki/`: **18** checked-in wiki pages (source of truth).
+- GitHub wiki: <https://github.com/agentic-os-research/cheri-riscv-notes/wiki>, a generated copy
+  of `wiki/`, last published on 2026-12-16 from `main` at `2d99058`. It is stale whenever
+  `wiki/` on `main` has changed since then.
 - `references/references.bib`: **318** BibTeX entries forming the complete canonical reference
   inventory.
 - `references/`: **6** checked-in curated annotated views:
@@ -64,6 +67,11 @@ To generate a GitHub Wiki-compatible directory from `wiki/`:
 ```sh
 node automation/build-wiki.mjs ../wiki-build agentic-os-research/cheri-riscv-notes
 ```
+
+To republish the GitHub wiki after `wiki/` changes reach `main`, follow "Maintaining the GitHub
+wiki" in [`../README.md`](../README.md): clone the wiki repository, clear its pages, generate
+into the clone from a tree that matches `main`, commit, and push without force. The push is a
+publication step and remains the responsible human's decision.
 
 The GitHub Actions workflow in [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)
 runs syntax checks on `automation/*.mjs`, validates the corpus, and tests the wiki build on

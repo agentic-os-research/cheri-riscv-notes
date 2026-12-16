@@ -4,7 +4,9 @@ Short, dated records of significant project decisions.
 
 ## D1 — Wiki-in-repo, GitHub-wiki-compatible
 **Decision:** Keep wiki pages under `wiki/` as flat, cross-linked Markdown so the tree works
-both in-repo and when pushed to a GitHub wiki. **Status:** adopted (Phase 0).
+both in-repo and when pushed to a GitHub wiki. On 2026-12-16 the responsible human enabled the
+GitHub wiki, which is published as a generated copy; `wiki/` remains the source of truth.
+**Status:** adopted (Phase 0).
 
 ## D2 — Canonical bibliography and curated reference views
 **Decision:** Treat `references/references.bib` as the complete, durable canonical citation

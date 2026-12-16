@@ -112,7 +112,9 @@ _Last updated: **2026-12-16**._
 - _Added (2026-12-16):_ 15 discovery candidates approved by the responsible human under gate D4
   are in a dated block at the end of `references/references.bib`. claude-opus-5.5 (GitHub
   Copilot CLI) checked their metadata against arXiv and, for `bramley2023allocator` and
-  `park2023cheric`, Crossref; human review of the entries is pending. Provisional CHERI-RISC-V
+  `park2023cheric`, Crossref; claude-fable-5.2 repeated both checks the same day (titles, author
+  lists, dates, arXiv categories and comments, DOIs, venues, and pages) and found no
+  discrepancies; human review of the entries is pending. Provisional CHERI-RISC-V
   relevance, AI-assigned from abstracts and full text and calibrated to existing curated rows:
   **3** `almatary2022compartos`, `schmitz2026gem5`, `schreyer2026fault`; **2**
   `chen2026retrofitting`; **1** `alhindi2025chericake`, `bramley2023allocator`,
@@ -157,8 +159,7 @@ _Last updated: **2026-12-16**._
 - `gnosis1980seminar` (3rd DoD Seminar, 1980) exact title/authors/pages — needs the scanned 7 MB PDF.
 
 ## Open decisions
-1. **Hosting** — GitHub *wiki* vs in-repo `wiki/` (currently kept both-compatible).
-2. **Automation orchestration tech** — choose an implementation approach if Phase 10 is activated
+1. **Automation orchestration tech** — choose an implementation approach if Phase 10 is activated
    (see [../automation/design.md](../automation/design.md)).
 
 ## Publishing & provenance
@@ -168,5 +169,8 @@ _Last updated: **2026-12-16**._
   **CC BY 4.0**, and code/automation scripts under **GPL-3.0-only** (see
   [`../LICENSE`](../LICENSE), [`../LICENSE-CODE`](../LICENSE-CODE),
   [`../LICENSE-NOTES.md`](../LICENSE-NOTES.md), and [decisions.md](decisions.md) D5).
-- **Wiki:** the in-repo [`wiki/`](../wiki/) tree is the source of truth; `automation/build-wiki.mjs`
-  generates a GitHub Wiki-compatible copy when needed.
+- **Wiki:** the in-repo [`wiki/`](../wiki/) tree is the source of truth. The
+  [GitHub wiki](https://github.com/agentic-os-research/cheri-riscv-notes/wiki) is a copy generated
+  by `automation/build-wiki.mjs`, last published on 2026-12-16 from `main` at `2d99058` (18 pages
+  plus sidebar and footer). Republish after `wiki/` changes reach `main`, following
+  "Maintaining the GitHub wiki" in [`../README.md`](../README.md).
