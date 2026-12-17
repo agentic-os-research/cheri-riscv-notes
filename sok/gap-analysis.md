@@ -72,7 +72,7 @@ prototype without a peer-reviewed joint design/verification paper. **Priority: M
 ### G-PORT · Porting-cost taxonomy _(K)_
 **Evidence.** Aggregate porting cost is low for general C/C++ (`davis2019cheriabi`,
 `watson2021desktop`, `gao2026efficient`), while `liu2026pitfalls` categorizes VM-specific C
-undefined-behavior pitfalls in porting CRuby and `alhindi` / usability studies note compiler
+undefined-behavior pitfalls in porting CRuby and `alhindi2025chericake` / usability studies note compiler
 diagnostic friction.
 **Gap.** No systematic quantitative taxonomy of provenance-breaking idioms, their frequency across
 large heterogeneous codebases, and per-idiom remediation cost. **Priority: M.**

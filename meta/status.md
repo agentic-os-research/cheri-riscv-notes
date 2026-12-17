@@ -27,11 +27,14 @@ _Last updated: **2026-12-16**._
   (`harley2021integrity`).
 - **Phase 10 agentic monitoring pipeline: DESIGN ONLY / UNIMPLEMENTED** — checked-in artifacts cover
   sources, schema, filtering, and orchestration options, but no discovery worker, state store,
-  triage flow, exporter, or scheduled pipeline is implemented. `automation/build-wiki.mjs` and the
-  dependency-free corpus validator are repository maintenance tools, not the Phase 10 pipeline.
+  triage flow, exporter, or scheduled pipeline is implemented. `automation/build-wiki.mjs`,
+  `automation/prepare-wiki.mjs` and the dependency-free corpus validator are repository
+  maintenance tools, not the Phase 10 pipeline.
 - **Repository validation: ACTIVE ON `main`** — `automation/validate-corpus.mjs` plus
-  `.github/workflows/validate.yml` validate Markdown links, citekey resolution against
-  `references/references.bib`, and wiki generation on every push and pull request.
+  `.github/workflows/validate.yml` check local Markdown links, every `Cite`-column citekey and
+  every dated inline-code citekey against `references/references.bib`, reject symbolic links,
+  non-regular files and control characters, run the automation tests, and test wiki generation
+  on every push and pull request. Yearless citekeys cited in prose are not machine-checked.
 - **Phase 11 metadata/citation-quality consolidation: OPEN** — this phase is now scoped to resolving
   DOI, venue, pagination, primary-source URL, annotation, and cross-index consistency issues in the
   existing corpus, rather than creating the bibliography.
@@ -123,6 +126,47 @@ _Last updated: **2026-12-16**._
   `yu2023capstone`; **0** `safronov2024iot`. Still open: topical placement, curated-view rows,
   published-version checks for the six `[UNVERIFIED]` venue notes, and surfacing the R ≥ 2
   entries in [`wiki/03-CHERI-RISC-V.md`](../wiki/03-CHERI-RISC-V.md).
+- _Found by an AI-assisted static review (2026-12-16); open, and bibliography changes need the
+  human citation-review gate (D4):_
+  - **Duplicate works:** `watson2020chericcpp` and `watson2020cheri_cc_guide` are the same
+    report (UCAM-CL-TR-947, DOI `10.48456/tr-947`); `ctsrd_llvm` and `ctsrd_cheri_llvm` describe
+    the same repository with different years and scores. Decide whether to keep one key per
+    work, keeping the other key as a documented alias, or record why they are distinct. The
+    entry count (318) is therefore not a count of distinct works.
+  - **Author fields that BibTeX misrenders:** `kurd2024standard` splits one speaker (Tariq Kurd)
+    into two authors; `watson2024cheri_scale` separates surname and given names with `and` and
+    people with semicolons; `lemay2021c3` puts every author in one braced name. Other entries
+    give surnames only or several people in one braced name; inspect rendered author lists
+    against the primary sources.
+  - **Publication types:** journal and magazine articles such as `denning1976lattice`,
+    `harrison1976protection`, `landwehr1981formal`, `landwehr1994taxonomy` and
+    `watson2024cheri_scale` are `@inproceedings` records with the journal in `booktitle`.
+  - **Venue status:** ten rows in [`references/papers.md`](../references/papers.md) give only an
+    arXiv identifier as the venue; check for published versions before citing them as
+    peer-reviewed.
+  - **Relevance scores (D3):** `neumann1972plessey`, `collins1974protection`,
+    `soltis1981architecture`, `intel1981iapx`, `duck2016heap` and `ctsrd_toolchain` have no
+    score in a curated view or in the provisional list above.
+  - **Conflicting facts to settle against primary sources:** the CHERIoT MICRO paper year
+    (2024 in [`wiki/90-Timeline.md`](../wiki/90-Timeline.md), 2023 in `amar2023cheriot_micro`);
+    the year of the 8th ISCA (1980 in `berstis1980security`, 1981 in `houdek1981system38`);
+    HDFI's tag width (1 bit per word in [`wiki/13-Design-Space.md`](../wiki/13-Design-Space.md),
+    2 bits in `papers.md`); whether the NCSC/NISSC proceedings are fully archived
+    (`specs-standards.md` says so; the 18th NISSC is missing, see the NCSC/NISSC sweep below).
+  - **Claims that need narrower wording or a primary source:** the MSRC figure in
+    [`wiki/00-Overview.md`](../wiki/00-Overview.md) ("two-thirds of serious CVEs"), where
+    `joly2020cheri_security` is annotated elsewhere as CHERI mitigating at least two-thirds of
+    one year's memory-safety issues; "low single-digit overheads" in
+    [`wiki/15-Secure-Hardware-Lineage.md`](../wiki/15-Secure-Hardware-Lineage.md) §7 against
+    20–60% (`meignanmasson2026database`) and up to 1.65× (`sun2025sweet_sour`); a Common
+    Criteria assessment of CheriBSD/Morello in
+    [`wiki/14-Assurance-Lineage.md`](../wiki/14-Assurance-Lineage.md) §7 with no evaluation
+    report cited; and "40+ years" of the System/38 lineage cited to a 1996 book.
+  - **Taxonomy (decision for the responsible human):** the three access-control paradigms are
+    capabilities, ACLs/MAC and type enforcement in `sok/draft.md` and `sok/gap-analysis.md`, but
+    capabilities, TE/MAC and RBAC/ABAC in wiki page 14 §11, while `sok/taxonomy.md` Axis G has
+    six labels and says each reference receives a tuple that only the representative
+    related-work matrix supplies.
 
 **Arm-Morello comparative sweep:**
 - Arm+Google "Morello for Android" whitepaper — no standalone doc; only Arm Community blog + Linaro video.

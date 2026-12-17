@@ -2,7 +2,8 @@
 
 Guiding questions for the SoK / literature review, each paired with a **working answer**
 synthesized from the current corpus. The checked-in
-[`references.bib`](../references/references.bib) contains 295 BibTeX entries. Findings are
+[`references.bib`](../references/references.bib) contains 318 BibTeX entries at commit
+`87e6266` (2026-12-16). Findings are
 provisional and cite stable citekeys from that file; deeper treatment lives in the linked wiki
 pages. Coverage is tracked in the [related-work matrix](related-work-matrix.md).
 

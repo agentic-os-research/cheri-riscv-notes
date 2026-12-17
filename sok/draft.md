@@ -3,10 +3,11 @@
 
 > **Status: working draft (Phase 9 scaffold; not submission-ready).** Prose is synthesized
 > from the project corpus and wiki pages 00–15. The checked-in
-> [`references.bib`](../references/references.bib) contains 295 BibTeX entries; inline `citekeys`
-> resolve there. The comparative structure is drafted, but source/metadata verification,
-> systematic coverage, and submission-specific figures remain open (see
-> [outline.md](outline.md), [venues.md](venues.md), and [`meta/status.md`](../meta/status.md)).
+> [`references.bib`](../references/references.bib) contains 318 BibTeX entries at commit
+> `87e6266` (2026-12-16); inline `citekeys` resolve there. The comparative structure is
+> drafted, but source/metadata verification, systematic coverage, and submission-specific
+> figures remain open (see [outline.md](outline.md), [venues.md](venues.md), and
+> [`meta/status.md`](../meta/status.md)).
 
 ---
 
@@ -33,8 +34,10 @@ The "eternal war in memory" persists: attackers and defenders have co-evolved fo
 memory-corruption bugs still dominate exploited vulnerabilities (`sok_eternal_war2013`). Most
 deployed defenses are *probabilistic* (ASLR, stack canaries) or *narrow* (DEP/W^X, partial CFI),
 raising the cost of exploitation without closing the underlying class. CHERI takes a different route:
-it changes the **architecture** so that every pointer is an unforgeable **capability** carrying
+it changes the **architecture** so that pointers can be unforgeable **capabilities** carrying
 bounds and permissions, checked in hardware on every access (`woodruff2014cheri`, `watson2015cheri`).
+In *pure-capability* code every pointer is a capability; *hybrid* code keeps integer pointers,
+checked against a default data capability, and adopts capabilities selectively.
 
 CHERI is inherently a **hardware** mechanism — it depends on tagged memory and ISA-level guarded
 manipulation; there is no "software CHERI." Its trajectory now runs through **RISC-V**: as of ISA
@@ -55,12 +58,14 @@ overviews (`watson2019introcheri`, `watson2024cheri_scale`) and from the pre-CHE
 
 ## 2. Methodology
 
-**Corpus.** The checked-in [`references.bib`](../references/references.bib) contains 295 BibTeX
-entries spanning primary architecture papers, formal-methods work, software/systems evaluations,
-hardware measurements, historical government/standards technical reports, and the comparative
-design space. The [taxonomy](taxonomy.md) (Axes A–G) organizes the analysis; the
+**Corpus.** The checked-in [`references.bib`](../references/references.bib) contains 318 BibTeX
+entries (at commit `87e6266`, 2026-12-16; a few describe the same work, see
+[`meta/status.md`](../meta/status.md)) spanning primary architecture papers, formal-methods
+work, software/systems evaluations, hardware measurements, historical government/standards
+technical reports, and the comparative design space. The [taxonomy](taxonomy.md) (Axes A–G)
+organizes the analysis; the
 [related-work matrix](related-work-matrix.md) classifies a representative selection, not all
-295 entries. The six curated reference views score their selected entries 0–3 for
+318 entries. The six curated reference views score their selected entries 0–3 for
 CHERI-RISC-V relevance; the canonical BibTeX file itself does not encode those scores or
 per-item taxonomy tuples. Together they provide a versioned corpus snapshot, not a
 reproducible systematic-search log.
@@ -125,8 +130,10 @@ lineage: [wiki 01](../wiki/01-Capability-Foundations.md), [wiki 14](../wiki/14-A
 
 ## 4. The CHERI model (RQ1)
 
-A CHERI capability is a 128-bit (plus 1 tag bit) fat pointer encoding an address, **bounds**,
-**permissions**, and object-type/seal fields (`woodruff2014cheri`). Three invariants define the
+A CHERI capability is a fat pointer twice the width of an integer address — 128 bits on 64-bit
+architectures such as RV64 and Morello, 64 bits on RV32 and CHERIoT — plus an out-of-band tag
+bit. It encodes an address, **bounds**, **permissions**, and object-type/seal fields
+(`woodruff2014cheri`, `woodruff2019concentrate`). Three invariants define the
 model: **provenance** (a valid capability derives only from another valid capability),
 **monotonicity** (operations may only *narrow* rights), and **guarded manipulation** (the ISA clears
 the tag on any non-conforming modification). The 1-bit **tag** is held in tagged memory and is the
@@ -257,7 +264,8 @@ open gap ([gap-analysis](gap-analysis.md) G-COMP); the Axis-F matrix
 
 ## 10. Hardware & performance (RQ5)
 
-Two costs dominate. **Capability width** (128-bit) is tamed by **CHERI Concentrate** compression,
+Two costs dominate. **Capability width** (twice the address width: 128-bit on RV64 and Morello,
+64-bit on RV32) is tamed by **CHERI Concentrate** compression,
 which packs bounds relative to the address using a floating-point-like encoding
 (`woodruff2019concentrate`, `joannou2019high`). **Tag storage** requires a tagged-memory path (a tag
 cache/table). On **Morello**, `sun2025sweet_sour` reports overheads from **~0 to 1.65×** across 20

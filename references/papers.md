@@ -1,6 +1,8 @@
 # Papers (annotated academic bibliography)
 
-Peer-reviewed papers and archival journal articles. Columns: **Cite** = BibTeX citekey
+Peer-reviewed papers and archival journal articles, plus some preprints (Venue gives only an
+`arXiv:` identifier) and invited talks that are not peer-reviewed publications; check the Venue
+column before treating a row as peer-reviewed evidence. Columns: **Cite** = BibTeX citekey
 (see [`references.bib`](references.bib)) · **R** = CHERI-RISC-V relevance (0–3).
 
 > Legend — R: 0 = general/other-ISA, 1 = applies to RISC-V, 2 = substantially RISC-V,

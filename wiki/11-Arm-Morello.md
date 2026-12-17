@@ -96,7 +96,7 @@ the CSC mitigation now feeding the CHERI-RISC-V drafts (`fuchs2025transient_thes
 | Performance class | Application-class, GHz, OoO | Embedded → application-class |
 | Spec form | Arm DDI0606 (`arm2022morello_spec`) | Cambridge ISA report + RISC-V TG draft |
 | Governance | Arm (proprietary ISA) | Open RISC-V CHERI Task Group / standardisation |
-| Capability model | Shared 128-bit Essential IP (`watson2020dsbd_ip`) | Shared 128-bit Essential IP |
+| Capability model | 128-bit capabilities; shared Essential IP (`watson2020dsbd_ip`) | Same model; 128-bit capabilities on RV64, 64-bit on RV32 (`woodruff2019concentrate`) |
 | Formal model | Sail + proofs (`bauereiss2022verified`) | Sail + proofs (`nienhuis2020formal`) |
 | Special registers | PCC, DDC | PCC, DDC |
 

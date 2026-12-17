@@ -2,7 +2,8 @@
 
 Maps representative works against the research questions and
 [taxonomy](taxonomy.md) axes. This is a selected evidence map, not a classification
-of all 295 entries in the canonical [`references.bib`](../references/references.bib).
+of all 318 entries (at commit `87e6266`) in the canonical
+[`references.bib`](../references/references.bib).
 Codes A-D describe layer, property, CHERI instantiation, and evidence type; F and G
 describe comparative mechanism and access-control paradigm. `-` means an axis does
 not apply or is not yet established. In particular, a non-CHERI comparator has no
@@ -67,7 +68,7 @@ above substitutes for a documented inclusion protocol or an exhaustive source au
 | F9 | TEEs (peer) | `sgx_explained2016`, `keystone2020`, `sanctum2016`, `armcca2022` | confidentiality/attestation domain; **peer of CHERI**, orthogonal. |
 | F10 | Intra-process MPK | `erim2019`, `hodor2019`, `donky2020`, `xmp2019` | page-key domains; coarser and TLB-bound vs. capability compartments. |
 
-## Coverage heatmap (approximate; checked-in bibliography = 295 BibTeX entries)
+## Coverage heatmap (approximate; checked-in bibliography = 318 BibTeX entries at commit `87e6266`)
 | RQ | ~# refs | Strength | Notes |
 | --- | --- | --- | --- |
 | RQ1 Model | ~22 | **Strong** | Core model + ISA versions v1–v9 + formal (`woodruff2014cheri`, `watson2023isav9`, `nienhuis2020formal`). |
