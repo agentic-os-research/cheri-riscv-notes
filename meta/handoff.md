@@ -8,9 +8,10 @@
   by the maintainer and is not part of this repository. Contributor and Copilot guidance is in
   [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and
   [`../.github/copilot-instructions.md`](../.github/copilot-instructions.md).
-- **Exact next action:** Continue Phase 11 consolidation (below), starting with the 15 discovery
-  references approved on 2026-12-16 and the review-identified items under "Metadata / citation
-  quality" in [`status.md`](status.md), and review further candidate references proposed by
+- **Exact next action:** Review the Phase 11 bibliography and claim corrections of 2026-12-16
+  (the "Resolved (2026-12-16)" block under "Metadata / citation quality" in
+  [`status.md`](status.md)); then continue Phase 11 consolidation with the "Still open" items
+  there and the 15 discovery references approved on 2026-12-16, and review further candidate references proposed by
   discovery, keeping gate D4 before any reference enters `references/references.bib`. Prepare
   any GitHub wiki update only with `automation/prepare-wiki.mjs` (below). Pushing and
   publication remain the responsible human's decisions.
@@ -27,7 +28,7 @@ project guardrails.
   of `wiki/`, published since 2026-12-16. Each publication commit in the wiki repository names
   the `main` commit it was generated from; the wiki is stale whenever `wiki/` on `main` has
   changed since that commit.
-- `references/references.bib`: **318** BibTeX entries forming the complete canonical reference
+- `references/references.bib`: **316** BibTeX entries forming the complete canonical reference
   inventory.
 - `references/`: **6** checked-in curated annotated views:
   `papers.md`, `talks-videos.md`, `blogs-articles.md`, `repos-tools.md`,
@@ -66,9 +67,10 @@ node --test automation/tests/*.test.mjs
 git diff --check
 ```
 
-The validator checks local links, `Cite`-column citekeys and dated inline-code citekeys, and
-rejects symbolic links, non-regular files and control characters; yearless keys cited in prose
-still need a manual check (see [`../CONTRIBUTING.md`](../CONTRIBUTING.md)).
+The validator checks local links, `Cite`-column citekeys and inline-code citekeys (dated, or
+yearless with an underscore, including biblatex `ids` aliases), bibliography key shapes and
+duplicate DOIs, and rejects symbolic links, non-regular files and control characters (see
+[`../CONTRIBUTING.md`](../CONTRIBUTING.md)).
 
 To preview a GitHub Wiki-compatible copy of `wiki/`, generate into a new directory (tracked and
 staged pages only):

@@ -8,7 +8,7 @@ ISA specs are in [`specs-standards.md`](specs-standards.md).
 
 | Year | Title | Author/Org | R | Cite | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 2020 | Security Analysis of CHERI ISA | Microsoft MSRC (Joly, ElSherei, Amar) | 2 | `joly2020cheri_security` | Red-team analysis vs 2019 Microsoft vuln data: CHERI would deterministically mitigate ≥2/3 of memory-safety issues. |
+| 2020 | Security Analysis of CHERI ISA | Microsoft MSRC (Joly, ElSherei, Amar) | 2 | `joly2020cheri_security` | Retrospective red-team estimate on 2019 MSRC data: with CheriBSD defaults, CHERI would have deterministically mitigated ~31% of reported vulnerabilities (204 of 655 memory-safety cases in the detailed count), over 43% with stack/heap initialization, and at least 67% in a scenario where Cornucopia-style temporal safety also stopped 80% of use-after-free bugs. |
 | 2021 | Assessing the Viability of an Open-Source CHERI Desktop Software Ecosystem | Capabilities Limited (DSbD) | 1 | `watson2021desktop` | Porting KDE Plasma/Qt/X11 on CheriBSD to CheriABI changed only ~0.026% of code. |
 | 2023 | CHERIoT: Rethinking Security for Low-Cost Embedded Systems | Microsoft Research (MSR-TR-2023-6) | 3 | `amar2023cheriot` | Introduces the CHERIoT ISA + HW/SW co-design (RV32 + compressed caps, compartments, heap revocation, RTOS). |
 | 2025 | It Is Time to Standardize Principles and Practices for Software Memory Safety | R. N. M. Watson et al. (CACM) | 2 | `watson2025standardize` | Call to standardize memory-safety principles; positions CHERI within the broader agenda (extended version in `watson2025standardize_tr`). |
@@ -64,7 +64,7 @@ ISA specs are in [`specs-standards.md`](specs-standards.md).
 | Year | Title | Author/Org | R | Cite | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2015 | Exploiting the DRAM rowhammer bug to gain kernel privileges | Seaborn and Dullien (Google Project Zero) | 1 | `seaborn2015exploiting` | Demonstrates software-triggered DRAM disturbance causing PTE bit flips and x86-64 Linux privilege escalation; a comparative hardware-fault threat outside CHERI's pointer-safety model. |
-| 2023 | MTE As Implemented (blog series, 4 parts) | Brand et al. (Google Project Zero) | 1 | `mte_projectzero2023` | Practitioner analysis of ARM MTE in sync/async modes; documents the 1/16 tag-collision escape probability and speculative-bypass concerns; core source for the MTE-vs-CHERI comparison. |
+| 2023 | MTE As Implemented (blog series, 3 parts; Part 1 cited) | Mark Brand (Google Project Zero) | 1 | `mte_projectzero2023` | Practitioner analysis of ARM MTE in sync/async modes; documents the 1/16 tag-collision escape probability and speculative-bypass concerns; core source for the MTE-vs-CHERI comparison. |
 
 ### Historical assurance, standards & access-control lineage
 

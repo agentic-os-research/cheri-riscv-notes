@@ -39,7 +39,9 @@ structure the SoK. To be refined as the corpus grows.
 - E1 Concept · E2 Research prototype · E3 Advanced prototype (Morello) ·
   E4 Pre-commercial · E5 Commercial
 
-_Each reference receives a tuple, e.g. `A1,B1,C2,D1,E2`. RISC-V focus = C2/C4 dominant._
+_Each reference in the representative [related-work matrix](related-work-matrix.md) receives a
+tuple, e.g. `A4,B1/B3,C1,D3,F1,G1` for `davis2019cheriabi`; Axis E is not yet assessed there,
+and the rest of the corpus is not yet classified. RISC-V focus = C2/C4 dominant._
 
 ---
 
@@ -70,9 +72,12 @@ material.
 - **G2** ACLs / DAC — owner-delegated per-object permission lists (Lampson matrix, column view).
 - **G3** MAC / lattice — system-imposed labels; confidentiality (BLP) and integrity (Biba).
 - **G4** Type enforcement — MAC by domain×type matrix (Boebert–Kain → LOCK → DTE → SELinux);
-  the **third orthogonal axis**.
+  with G3, the **mandatory-policy** paradigm.
 - **G5** RBAC — roles as an indirection layer (Ferraiolo–Kuhn; ANSI INCITS 359).
 - **G6** ABAC — attribute/policy-based access control (NIST SP 800-162).
 
-> These paradigms are **orthogonal complements**, not substitutes; a system may combine
-> capabilities (G1) for memory safety with TE/MAC (G3/G4) for mandatory policy.
+> G1–G4 form three complementary enforcement paradigms — capabilities (G1), ACLs (G2), and
+> mandatory policy (G3/G4) — and RBAC/ABAC (G5/G6) are policy-administration models layered above
+> them. Capabilities and ACLs are dual views of Lampson's access matrix rather than independent
+> axes. CHERI's hardware memory-safety guarantees are orthogonal to mandatory policy, so a system
+> may combine capabilities (G1) for memory safety with TE/MAC (G3/G4) for mandatory policy.

@@ -60,8 +60,9 @@ cross-vendor ABI stability guarantee between `RVY` and CHERIoT v2.0. **Priority:
 ## Priority-M
 
 ### G-COMPOSE · Composing capabilities with orthogonal access control _(K)_
-**Evidence.** The assurance lineage shows three orthogonal paradigms — capabilities, ACLs/MAC, and
-**type enforcement** (`boebert1985integrity`, `badger1995dte`) — [wiki 14](../wiki/14-Assurance-Lineage.md).
+**Evidence.** The assurance lineage distinguishes three complementary paradigms — capabilities,
+ACLs, and mandatory policy, both lattice MAC and **type enforcement** (`boebert1985integrity`,
+`badger1995dte`) — [wiki 14](../wiki/14-Assurance-Lineage.md).
 The CHERI Alliance and Cambridge have released experimental **CHERI-seL4** and **CHERI-Microkit**
 prototypes (`cheri_sel4`) combining seL4 kernel capability isolation with CHERI user-space memory
 safety.
@@ -86,7 +87,8 @@ sub-heap capability bounds inside managed heaps still lack systematic cross-runt
 **Priority: M.**
 
 ### G-PERF · CHERI-RISC-V-specific performance transparency _(K/D)_
-**Evidence.** Beyond Morello (`sun2025sweet_sour`, 0–1.65×) and compression analysis
+**Evidence.** Beyond Morello (`sun2025sweet_sour`, negligible to ~165% purecap overhead on SPEC CPU2017) and
+compression analysis
 (`woodruff2019concentrate`), `rugg2023efficient` characterizes FPGA area/power/performance across
 Piccolo, Flute, and RiscyOO/Toooba; `riedel2025area` reports FreePDK45 synthesis for
 `cheriot-ibex` (+33 kGE / +57% core, ~1% SoC); `naylor2025cheri_simt` reports 1.6% runtime
@@ -130,5 +132,5 @@ verified revocation) on CHERI-RISC-V remain open. **Priority: M.**
 
 ## Documents affecting this analysis
 _See the categorized living list in [`meta/status.md`](../meta/status.md). Highest-impact absences:
-18th NISSC 1995 (`badger1995dte`), Bell-LaPadula Vol II accession, CSC-STD-001-83 URL, unverified
+Bell-LaPadula Vol II accession, CSC-STD-001-83 URL, unverified
 vMTE/gVisor/Fuchsia citations, and Morello-silicon speculation._

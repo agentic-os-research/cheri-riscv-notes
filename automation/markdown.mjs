@@ -480,16 +480,23 @@ function isDigit(code) {
   return code >= 48 && code <= 57;
 }
 
-// True for an inline-code token shaped like a dated citekey: a lowercase letter, then
-// [a-z0-9_]*, containing a 19xx or 20xx year after the first character (watson2015cheri).
+// True for an inline-code token shaped like a citekey: a lowercase letter, then [a-z0-9_]*,
+// containing either a 19xx or 20xx year after the first character (watson2015cheri) or
+// underscores that each join two runs of letters or digits (riscv_cheri_spec).
 export function isCitationToken(token) {
   work += token.length;
   const first = token.charCodeAt(0);
   if (!(first >= 97 && first <= 122)) return false;
   let dated = false;
+  let underscores = false;
+  let joined = true;
   for (let i = 1; i < token.length; i += 1) {
     const code = token.charCodeAt(i);
     if (!isLowerOrDigit(code)) return false;
+    if (code === 95) {
+      underscores = true;
+      if (token.charCodeAt(i - 1) === 95 || i === token.length - 1) joined = false;
+    }
     if (
       !dated &&
       i + 3 < token.length &&
@@ -500,7 +507,7 @@ export function isCitationToken(token) {
       dated = true;
     }
   }
-  return dated;
+  return dated || (underscores && joined);
 }
 
 function isBlank(line) {

@@ -19,7 +19,12 @@ and navigable**.
 ## Citekey convention
 
 `<firstauthorlastname><year><firstsignificantword>`, lowercase, e.g.
-`woodruff2014capability`, `watson2015cheri`, `davis2019cheriabi`. Keep them stable.
+`woodruff2014capability`, `watson2015cheri`, `davis2019cheriabi`. Keep them stable. Undated
+sources (repositories, specifications, web pages) use lowercase words joined by underscores,
+e.g. `riscv_cheri_spec`, so that the validator can recognise them in prose; `cheriotisa`
+predates this rule. Keys use only lowercase letters, digits and underscores. If two entries turn
+out to describe the same work, keep one and list the other key in its biblatex `ids` field, so
+that existing citations still resolve.
 
 ## Reference types
 
@@ -61,12 +66,15 @@ committed.
 - Small, focused commits with descriptive messages.
 - Update [`meta/status.md`](meta/status.md) when you close out a phase or find a gap.
 - Run `node automation/validate-corpus.mjs` before committing. It checks local links, every
-  citekey in a table `Cite` column, and inline-code tokens shaped like a dated citekey
-  (`watson2015cheri`). It cannot tell a yearless key in prose (`riscv_cheri_spec`) from
-  ordinary code, so check those by hand. Keep tables with a `Cite` column at the top level or
-  in a block quote (indented at most three columns); the validator rejects `Cite` tables it
-  cannot check, such as ones indented as code, so use a fenced code block for examples. Start
-  HTML blocks at the left margin: the validator treats a less indented line after an indented
-  HTML block as Markdown again, so it checks rather than skips a table there. In
-  `wiki/` pages, link other pages as `NN-Page.md[#anchor]` and other repository files as
+  citekey in a table `Cite` column, and every inline-code token shaped like a citekey, dated
+  (`watson2015cheri`) or yearless with an underscore (`riscv_cheri_spec`), against the
+  bibliography's keys and `ids` aliases. It also rejects BibTeX records it cannot parse,
+  bibliography keys of any other shape, and a DOI shared by two entries. Ordinary code shaped
+  like a yearless key, such as `intptr_t`, must be listed with the files where it may appear in
+  `NOT_CITEKEYS` in `automation/validate-corpus.mjs`. Keep tables with a `Cite` column at the
+  top level or in a block quote (indented at most three columns); the validator rejects `Cite`
+  tables it cannot check, such as ones indented as code, so use a fenced code block for
+  examples. Start HTML blocks at the left margin: the validator treats a less indented line
+  after an indented HTML block as Markdown again, so it checks rather than skips a table there.
+  In `wiki/` pages, link other pages as `NN-Page.md[#anchor]` and other repository files as
   `../path`, the forms the generated GitHub wiki supports.

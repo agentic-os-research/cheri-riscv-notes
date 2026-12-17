@@ -52,8 +52,8 @@ also suits **CCS**.
 
 ## Submission checklist (pre-submission)
 
-- [ ] Resolve Priority-H **missing-docs** that affect claims (Bell-LaPadula Vol II, 18th NISSC
-      `badger1995dte`, vMTE/gVisor/Fuchsia unverified citations — [gap-analysis](gap-analysis.md)).
+- [ ] Resolve Priority-H **missing-docs** that affect claims (Bell-LaPadula Vol II,
+      vMTE/gVisor/Fuchsia unverified citations — [gap-analysis](gap-analysis.md)).
 - [ ] Resolve source-identity disputes and DOIs flagged `[UNVERIFIED]` in
       [`references.bib`](../references/references.bib); do not cite quarantined records.
 - [ ] Build at least a **seed** comparative benchmark (G-COMP) or clearly scope it as future work.

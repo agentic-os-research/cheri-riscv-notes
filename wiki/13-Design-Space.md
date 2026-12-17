@@ -63,7 +63,7 @@ to commercial "lock-and-key" colouring.
   memory tagging (SPARC M7, 2015, Solaris 11.3), **predating ARM MTE by ~5 years**: a 4-bit version
   tag in virtual-address bits [63:60], page-granular, mismatch → SIGSEGV. Same probabilistic
   lock-and-key model as MTE, at coarser (page) granularity.
-- **IBM System/38 / AS/400 lineage** (`soltis1981architecture`, → [01 §2](01-Capability-Foundations.md))
+- **IBM System/38 / AS/400 lineage** (`houdek1981system38`, `soltis1996inside`, → [01 §2](01-Capability-Foundations.md))
   — the earliest *shipped* tagged-pointer capability hardware (1978/1980), the deterministic
   ancestor of the whole tagged-architecture line.
 

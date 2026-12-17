@@ -47,11 +47,13 @@ guarantees to source languages and concrete RTL:
   executable Cerberus, and Coq), covering capabilities, provenance, and undefined behaviour;
   compositional symbolic execution for CHERI C is mechanised in Rocq by `loow2025compositional`.
 - **Capability-machine program logics.** **Cerise** builds an Iris/Coq program logic and logical
-  relation for proving safety against untrusted code (`georges2021cerise`,
-  `georges2024cerise_jacm`), **Cerisier** extends Cerise with modular reasoning for local enclave
-  attestation (`rousseau2026cerisier`), **StkTokens** enforces well-bracketed control flow with
-  linear capabilities (`skorstengaard2019stktokens`), and **linear capabilities** enable *fully
-  abstract compilation* (`vanstrydonck2019linear`).
+  relation for proving safety against untrusted code (`georges2024cerise_jacm`); the same
+  methodology underlies *uninitialized capabilities*, which make local-capability revocation
+  efficient with a provably secure calling convention (`georges2021cerise`). **Cerisier** extends
+  Cerise with modular reasoning for local enclave attestation (`rousseau2026cerisier`),
+  **StkTokens** enforces well-bracketed control flow with linear capabilities
+  (`skorstengaard2019stktokens`), and **linear capabilities** enable *fully abstract compilation*
+  (`vanstrydonck2019linear`).
 - **RTL formal verification.** **VeriCHERI** proves unbounded confidentiality and integrity
   properties directly on CHERI-RISC-V processor RTL (`duqueanton2024vericheri`), while
   `ploix2025comprehensive` and `rosemeyer2025formal` formally verify RTL observational correctness

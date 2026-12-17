@@ -113,7 +113,10 @@ in December 2026 and wrote the note on agentic engineering in its introduction; 
 some unlisted, helped with updates, reviews, and mechanical work. In December 2026, after an
 AI-assisted static review of the repository, claude-opus-5.5 hardened the validation and
 wiki-publication tooling and corrected internal inconsistencies in the SoK and wiki; an
-unlisted model reviewed those changes. The original corpus predates these records. No
+unlisted model reviewed those changes. claude-opus-5.5 then checked every bibliography DOI
+against Crossref and DataCite, corrected the entries and the claims that depended on them,
+merged two duplicate entries, settled the access-control taxonomy, and extended the citation
+checks; gpt-6.2-sol reviewed that work. The original corpus predates these records. No
 reference enters the bibliography without human approval, and known metadata and verification
 gaps are tracked in [`meta/status.md`](meta/status.md). Human review: partial.
 

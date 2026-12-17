@@ -62,8 +62,7 @@
   pages   = {253--259},
   year    = {1972},
   month   = aug,
-  doi     = {10.1093/comjnl/15.3.253},
-  note    = {[UNVERIFIED DOI: resolver unreachable during verification]}
+  note    = {[UNVERIFIED / do not cite: no record of this article was found in Crossref, and the DOI 10.1093/comjnl/15.3.253 does not resolve; see meta/status.md]}
 }
 
 @article{collins1974protection,
@@ -89,8 +88,7 @@
   volume  = {20},
   number  = {1},
   year    = {1981},
-  doi     = {10.1147/sj.201.0025},
-  note    = {[UNVERIFIED: title, authors, issue, pages, and DOI inconsistent across sources]}
+  note    = {[UNVERIFIED / do not cite: no record of this article was found in Crossref, and the DOI 10.1147/sj.201.0025 does not resolve; see meta/status.md]}
 }
 
 @manual{intel1981iapx,
@@ -340,7 +338,7 @@
   booktitle = {Proc. 41st International Symposium on Computer Architecture (ISCA)},
   pages     = {457--468},
   year      = {2014},
-  doi       = {10.1109/ISCA.2014.6853194},
+  doi       = {10.1109/ISCA.2014.6853201},
   url       = {https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201406-isca2014-cheri.pdf}
 }
 
@@ -353,7 +351,7 @@
                Programming Languages and Operating Systems (ASPLOS)},
   pages     = {117--130},
   year      = {2015},
-  doi       = {10.1145/2694344.2694386},
+  doi       = {10.1145/2694344.2694367},
   url       = {https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201503-asplos2015-cheri-cmachine.pdf}
 }
 
@@ -370,15 +368,12 @@
   number    = {5},
   pages     = {38--49},
   year      = {2016},
-  doi       = {10.1109/MM.2016.79},
+  doi       = {10.1109/MM.2016.84},
   url       = {https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/20160728micro-journal-cheri-final.pdf}
 }
 
 @article{woodruff2019concentrate,
-  author    = {Woodruff, Jonathan and Joannou, Alexandre and Xia, Hongyan and Fox, Anthony
-               and Norton, Robert M. and Bauereiss, Thomas and Chisnall, David and Davis, Brooks
-               and Gudka, Khilan and Filardo, Nathaniel W. and Markettos, A. Theodore
-               and Roe, Michael and Neumann, Peter G. and Watson, Robert N. M. and Moore, Simon W.},
+  author    = {Woodruff, Jonathan and Joannou, Alexandre and Xia, Hongyan and Fox, Anthony and Norton, Robert M. and Chisnall, David and Davis, Brooks and Gudka, Khilan and Filardo, Nathaniel W. and Markettos, A. Theodore and Roe, Michael and Neumann, Peter G. and Watson, Robert N. M. and Moore, Simon W.},
   title     = {{CHERI} Concentrate: Practical Compressed Capabilities},
   journal   = {IEEE Transactions on Computers},
   volume    = {68},
@@ -631,8 +626,9 @@
   title     = {{CHERI} {JNI}: Sinking the {Java} Security Model into the {C}},
   booktitle = {Proc. 22nd International Conference on Architectural Support for
                Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {569--583},
   year      = {2017},
-  doi       = {10.1145/3037697.3037737},
+  doi       = {10.1145/3037697.3037725},
   url       = {https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201704-asplos-cherijni.pdf}
 }
 
@@ -648,6 +644,7 @@
   month       = jun,
   doi         = {10.48456/tr-947},
   url         = {https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-947.pdf},
+  ids         = {watson2020cheri_cc_guide},
   note        = {Living version at \url{https://ctsrd-cheri.github.io/cheri-c-programming/}}
 }
 
@@ -701,16 +698,17 @@
 % == Formal methods — Phase 5
 % =====================================================================
 
-@inproceedings{armstrong2019isa,
+@article{armstrong2019isa,
   author    = {Armstrong, Alasdair and Bauereiss, Thomas and Campbell, Brian
                and Reid, Alastair and Gray, Kathryn E. and Norton, Robert M.
                and Mundkur, Prashanth and Wassell, Mark and French, Jon
                and Pulte, Christopher and Flur, Shaked and Stark, Ian
                and Krishnaswami, Neel and Sewell, Peter},
   title     = {{ISA} Semantics for {ARMv8-A}, {RISC-V}, and {CHERI-MIPS}},
-  booktitle = {Proc. ACM Program. Lang. (POPL)},
+  journal   = {Proceedings of the ACM on Programming Languages},
   volume    = {3},
   number    = {POPL},
+  pages     = {1--31},
   year      = {2019},
   doi       = {10.1145/3290384},
   url       = {https://www.cl.cam.ac.uk/~pes20/sail/sail-popl2019.pdf}
@@ -745,36 +743,41 @@
   author    = {Skorstengaard, Lau and Devriese, Dominique and Birkedal, Lars},
   title     = {Reasoning About a Machine with Local Capabilities},
   booktitle = {Proc. 27th European Symposium on Programming (ESOP), LNCS 10801},
-  pages     = {841--869},
+  pages     = {475--501},
   year      = {2018},
-  doi       = {10.1007/978-3-319-89884-1_14}
+  doi       = {10.1007/978-3-319-89884-1_17}
 }
 
-@inproceedings{skorstengaard2019stktokens,
+@article{skorstengaard2019stktokens,
   author    = {Skorstengaard, Lau and Devriese, Dominique and Birkedal, Lars},
   title     = {{StkTokens}: Enforcing Well-Bracketed Control Flow and Stack Encapsulation
                Using Linear Capabilities},
-  booktitle = {Proc. ACM Program. Lang. (POPL)},
+  journal   = {Proceedings of the ACM on Programming Languages},
   volume    = {3},
+  number    = {POPL},
+  pages     = {1--28},
   year      = {2019},
-  doi       = {10.1145/3290316}
+  doi       = {10.1145/3290332}
 }
 
-@inproceedings{georges2021cerise,
-  author    = {Georges, A{\"\i}na Linn and Gu{\'e}neau, Arma{\"e}l and Van Strydonck, Thomas
-               and Timany, Amin and Trieu, Alix and Devriese, Dominique and Birkedal, Lars},
-  title     = {{Cerise}: Program Verification on a Capability Machine in the Presence of Untrusted Code},
-  booktitle = {Proc. ACM Program. Lang. (POPL)},
+@article{georges2021cerise,
+  author    = {Georges, A{\"\i}na Linn and Gu{\'e}neau, Arma{\"e}l and Van Strydonck, Thomas and Timany, Amin and Trieu, Alix and Huyghebaert, Sander and Devriese, Dominique and Birkedal, Lars},
+  title     = {Efficient and Provable Local Capability Revocation using Uninitialized Capabilities},
+  journal   = {Proceedings of the ACM on Programming Languages},
   volume    = {5},
+  number    = {POPL},
+  pages     = {1--30},
   year      = {2021},
-  doi       = {10.1145/3434330}
+  doi       = {10.1145/3434287}
 }
 
-@inproceedings{vanstrydonck2019linear,
+@article{vanstrydonck2019linear,
   author    = {Van Strydonck, Thomas and Piessens, Frank and Devriese, Dominique},
   title     = {Linear Capabilities for Fully Abstract Compilation of Separation-Logic-Verified Code},
-  booktitle = {Proc. ACM Program. Lang. (ICFP)},
+  journal   = {Proceedings of the ACM on Programming Languages},
   volume    = {3},
+  number    = {ICFP},
+  pages     = {1--29},
   year      = {2019},
   doi       = {10.1145/3341688}
 }
@@ -867,7 +870,7 @@
 }
 
 @article{watson2025standardize,
-  author  = {Watson, Robert N. M. and others},
+  author  = {Watson, Robert N. M. and Baldwin, John and Chisnall, David and Chen, Tony and Clarke, Jessica and Davis, Brooks and Filardo, Nathaniel and Gutstein, Brett and Jenkinson, Graeme and Laurie, Ben and Mazzinghi, Alfredo and Moore, Simon and Neumann, Peter G. and Okhravi, Hamed and Richardson, Alex and Rebert, Alex and Sewell, Peter and Tratt, Laurence and Vijayaraghavan, Murali and Vincent, Hugo and Witaszczyk, Konrad},
   title   = {It Is Time to Standardize Principles and Practices for Software Memory Safety},
   journal = {Communications of the ACM},
   year    = {2025},
@@ -998,11 +1001,12 @@
 % ---------------------------------------------------------------------
 
 @techreport{ware1970security,
-  author    = {{Ware (chair), Defense Science Board Task Force}},
+  author    = {{Defense Science Board Task Force on Computer Security}},
   title     = {{Security Controls for Computer Systems: Report of Defense Science Board Task Force on Computer Security}},
   institution = {RAND R-609 (1970) / R-609-1 (declassified 1979), DoD DSB},
   year      = {1970},
-  url       = {https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/ware70.pdf}
+  url       = {https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/ware70.pdf},
+  note      = {Willis H. Ware, chairman}
 }
 
 @techreport{anderson1972planning,
@@ -1037,19 +1041,25 @@
   url       = {https://apps.dtic.mil/sti/pdfs/ADA023588.pdf}
 }
 
-@inproceedings{denning1976lattice,
-  author    = {{Denning}},
+@article{denning1976lattice,
+  author    = {Denning, Dorothy E.},
   title     = {{A Lattice Model of Secure Information Flow}},
-  booktitle = {Communications of the ACM 19(5), pp.236-243},
+  journal   = {Communications of the ACM},
+  volume    = {19},
+  number    = {5},
+  pages     = {236--243},
   year      = {1976},
   doi       = {10.1145/360051.360056},
   url       = {https://doi.org/10.1145/360051.360056}
 }
 
-@inproceedings{harrison1976protection,
-  author    = {Harrison and Ruzzo and Ullman},
+@article{harrison1976protection,
+  author    = {Harrison, Michael A. and Ruzzo, Walter L. and Ullman, Jeffrey D.},
   title     = {{Protection in Operating Systems}},
-  booktitle = {Communications of the ACM 19(8), pp.461-471},
+  journal   = {Communications of the ACM},
+  volume    = {19},
+  number    = {8},
+  pages     = {461--471},
   year      = {1976},
   doi       = {10.1145/360303.360333},
   url       = {https://doi.org/10.1145/360303.360333}
@@ -1068,7 +1078,8 @@
   title     = {{National Computer Security Conference (later NISSC) proceedings}},
   howpublished = {NBS/NCSC/NSA, 23 editions 1979-2000; archived at NIST CSRC (nist.rip mirror)},
   year      = {1979},
-  url       = {https://csrc.nist.rip/publications/history/nissc/index.html}
+  url       = {https://csrc.nist.rip/publications/history/nissc/index.html},
+  note      = {For the 18th NISSC (1995), see https://csrc.nist.gov/pubs/conference/1995/10/10/proceedings-of-the-18th-nissc-1995/final (Volume 1 only)}
 }
 
 @inproceedings{gnosis1980seminar,
@@ -1079,10 +1090,13 @@
   url       = {https://csrc.nist.gov/files/pubs/conference/1980/11/18/proceedings-3rd-seminar-dod-computer-security-init/final/docs/1980-3rd-seminar-proceedings.pdf}
 }
 
-@inproceedings{landwehr1981formal,
-  author    = {{Landwehr}},
+@article{landwehr1981formal,
+  author    = {Landwehr, Carl E.},
   title     = {{Formal Models for Computer Security}},
-  booktitle = {ACM Computing Surveys 13(3), pp.247-278},
+  journal   = {ACM Computing Surveys},
+  volume    = {13},
+  number    = {3},
+  pages     = {247--278},
   year      = {1981},
   doi       = {10.1145/356850.356852},
   url       = {https://doi.org/10.1145/356850.356852}
@@ -1096,10 +1110,13 @@
   url       = {https://csrc.nist.rip/CSRC/media/Publications/conference-paper/1984/09/24/7th-dod-nbs-computer-security-conference/documents/1984-7th-conference-proceedings.pdf}
 }
 
-@inproceedings{landwehr1984security,
-  author    = {Landwehr and Heitmeyer and McLean},
+@article{landwehr1984security,
+  author    = {Landwehr, Carl E. and Heitmeyer, Constance L. and McLean, John},
   title     = {{A Security Model for Military Message Systems}},
-  booktitle = {ACM TOCS 2(3), pp.198-222 (NRL)},
+  journal   = {ACM Transactions on Computer Systems},
+  volume    = {2},
+  number    = {3},
+  pages     = {198--222},
   year      = {1984},
   doi       = {10.1145/989.991},
   url       = {https://doi.org/10.1145/989.991}
@@ -1154,12 +1171,12 @@
 }
 
 @inproceedings{clark1987comparison,
-  author    = {Clark and Wilson},
+  author    = {Clark, David D. and Wilson, David R.},
   title     = {{A Comparison of Commercial and Military Computer Security Policies}},
   booktitle = {IEEE S\&P 1987, pp.184-194},
   year      = {1987},
-  doi       = {10.1109/SP.1987.10008},
-  url       = {https://doi.org/10.1109/SP.1987.10008}
+  doi       = {10.1109/SP.1987.10001},
+  url       = {https://doi.org/10.1109/SP.1987.10001}
 }
 
 @inproceedings{millen1987covert,
@@ -1195,7 +1212,7 @@
 }
 
 @inproceedings{kang1993pump,
-  author    = {Kang and Moskowitz},
+  author    = {Kang, Myong H. and Moskowitz, Ira S.},
   title     = {{A Pump for Rapid, Reliable, Secure Communication}},
   booktitle = {1st ACM CCS 1993 (NRL)},
   year      = {1993},
@@ -1203,21 +1220,25 @@
   url       = {https://doi.org/10.1145/168588.168604}
 }
 
-@inproceedings{landwehr1994taxonomy,
-  author    = {Landwehr and Bull and McDermott and Choi},
+@article{landwehr1994taxonomy,
+  author    = {Landwehr, Carl E. and Bull, Alan R. and McDermott, John P. and Choi, William S.},
   title     = {{A Taxonomy of Computer Program Security Flaws, with Examples}},
-  booktitle = {ACM Computing Surveys 26(3), pp.211-254 (NRL)},
+  journal   = {ACM Computing Surveys},
+  volume    = {26},
+  number    = {3},
+  pages     = {211--254},
   year      = {1994},
   doi       = {10.1145/185403.185412},
   url       = {https://doi.org/10.1145/185403.185412}
 }
 
 @inproceedings{badger1995dte,
-  author    = {Badger and Sterne and Sherman and Walker and Haghighat},
+  author    = {Badger, L. and Sterne, D. F. and Sherman, D. L. and Walker, K. M. and Haghighat, S. A.},
   title     = {{Practical Domain and Type Enforcement for UNIX}},
-  booktitle = {18th National Information Systems Security Conference (NISSC), pp.160-169},
+  booktitle = {Proceedings 1995 IEEE Symposium on Security and Privacy},
   year      = {1995},
-  url       = {https://csrc.nist.rip/publications/history/nissc/index.html}
+  doi       = {10.1109/SECPRI.1995.398923},
+  url       = {https://doi.org/10.1109/SECPRI.1995.398923}
 }
 
 @inproceedings{epstein1996window,
@@ -1252,22 +1273,26 @@
   url       = {https://www.commoncriteriaportal.org/}
 }
 
-@inproceedings{ferraiolo2001proposed,
-  author    = {Ferraiolo and Sandhu and Gavrila and Kuhn and Chandramouli},
+@article{ferraiolo2001proposed,
+  author    = {Ferraiolo, David F. and Sandhu, Ravi and Gavrila, Serban and Kuhn, D. Richard and Chandramouli, Ramaswamy},
   title     = {{Proposed NIST Standard for Role-Based Access Control}},
-  booktitle = {ACM TISSEC 4(3), pp.224-274},
+  journal   = {ACM Transactions on Information and System Security},
+  volume    = {4},
+  number    = {3},
+  pages     = {224--274},
   year      = {2001},
   doi       = {10.1145/501978.501980},
   url       = {https://doi.org/10.1145/501978.501980}
 }
 
 @inproceedings{karger2002thirty,
-  author    = {Karger and Schell},
+  author    = {Karger, P. A. and Schell, R. R.},
   title     = {{Thirty Years Later: Lessons from the Multics Security Evaluation}},
-  booktitle = {ACSAC 2002, pp.119-126},
+  booktitle = {ACSAC 2002},
+  pages     = {119--126},
   year      = {2002},
-  doi       = {10.1109/CSAC.2002.1176292},
-  url       = {https://doi.org/10.1109/CSAC.2002.1176292}
+  doi       = {10.1109/CSAC.2002.1176285},
+  url       = {https://doi.org/10.1109/CSAC.2002.1176285}
 }
 
 @misc{ansi2004rbac,
@@ -1278,19 +1303,21 @@
   url       = {https://www.iso.org/standard/50583.html}
 }
 
-@misc{nist2014sp800162,
-  author    = {{NIST}},
+@techreport{nist2014sp800162,
+  author    = {Hu, Vincent C. and Ferraiolo, David and Kuhn, Rick and Schnitzer, Adam and Sandlin, Kenneth and Miller, Robert and Scarfone, Karen},
   title     = {{Guide to Attribute Based Access Control (ABAC) Definition and Considerations}},
-  howpublished = {NIST SP 800-162},
+  number    = {NIST Special Publication 800-162},
+  institution = {{National Institute of Standards and Technology}},
   year      = {2014},
   doi       = {10.6028/NIST.SP.800-162},
   url       = {https://doi.org/10.6028/NIST.SP.800-162}
 }
 
-@misc{nist2020sp80053,
-  author    = {{NIST}},
+@techreport{nist2020sp80053,
+  author    = {{Joint Task Force}},
   title     = {{Security and Privacy Controls for Information Systems and Organizations}},
-  howpublished = {NIST SP 800-53 Rev.5},
+  number    = {NIST Special Publication 800-53, Revision 5},
+  institution = {{National Institute of Standards and Technology}},
   year      = {2020},
   doi       = {10.6028/NIST.SP.800-53r5},
   url       = {https://doi.org/10.6028/NIST.SP.800-53r5}
@@ -1320,17 +1347,8 @@
   url       = {https://vimeo.com/366246134}
 }
 
-@techreport{watson2020cheri_cc_guide,
-  author    = {Watson and Richardson and Davis and Baldwin and Chisnall and Clarke and Filardo and Moore and Napierala and Sewell and Neumann},
-  title     = {{CHERI C/C++ Programming Guide}},
-  institution = {Univ Cambridge UCAM-CL-TR-947},
-  year      = {2020},
-  doi       = {10.48456/tr-947},
-  url       = {https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-947.pdf}
-}
-
 @techreport{watson2020dsbd_ip,
-  author    = {Watson and Woodruff and Joannou and Moore and Sewell and Arm},
+  author    = {Watson, Robert N. M. and Woodruff, Jonathan and Joannou, Alexandre and Moore, Simon W. and Sewell, Peter and {Arm Limited}},
   title     = {{DSbD CHERI and Morello Capability Essential IP (Version 1)}},
   institution = {Univ Cambridge UCAM-CL-TR-953},
   year      = {2020},
@@ -1406,7 +1424,7 @@
 }
 
 @techreport{watson2023morello_perf,
-  author    = {Watson and Clarke and Sewell and Woodruff and Moore and Barnes and Grisenthwaite and Stacer and Baranga and Richardson},
+  author    = {Watson, Robert N. M. and Clarke, Jessica and Sewell, Peter and Woodruff, Jonathan and Moore, Simon W. and Barnes, Graeme and Grisenthwaite, Richard and Stacer, Kathryn and Baranga, Silviu and Richardson, Alexander},
   title     = {{Early performance results from the prototype Morello microarchitecture}},
   institution = {Univ Cambridge UCAM-CL-TR-986},
   year      = {2023},
@@ -1415,7 +1433,7 @@
 }
 
 @techreport{watson2023morello_secgoals,
-  author    = {Watson and Barnes and Clarke and Grisenthwaite and Sewell and Moore and Woodruff},
+  author    = {Watson, Robert N. M. and Barnes, Graeme and Clarke, Jessica and Grisenthwaite, Richard and Sewell, Peter and Moore, Simon W. and Woodruff, Jonathan},
   title     = {{Arm Morello Programme: Architectural security goals and known limitations}},
   institution = {Univ Cambridge UCAM-CL-TR-982},
   year      = {2023},
@@ -1431,14 +1449,6 @@
   url       = {https://www.govinfo.gov/content/pkg/GPO-TNW-24-1-2023/pdf/GPO-TNW-24-1-2023-3.pdf}
 }
 
-@misc{ctsrd_cheri_llvm,
-  author    = {{CTSRD-CHERI project}},
-  title     = {{CHERI Clang/LLVM and LLD}},
-  howpublished = {GitHub CTSRD-CHERI/llvm-project},
-  year      = {2024},
-  url       = {https://github.com/CTSRD-CHERI/llvm-project}
-}
-
 @inproceedings{faily2025cheri_defence,
   author    = {{Faily}},
   title     = {{Biting the CHERI bullet: Blockers, Enablers and Security Implications of CHERI in Defence}},
@@ -1448,7 +1458,7 @@
 }
 
 @inproceedings{sun2025sweet_sour,
-  author    = {Sun and Singer and Wang},
+  author    = {Sun, Xiaoyang and Singer, Jeremy and Wang, Zheng},
   title     = {{Sweet or Sour CHERI: Performance Characterization of the Arm Morello Platform}},
   booktitle = {IEEE IISWC 2025, pp. 423-438},
   year      = {2025},
@@ -1468,28 +1478,37 @@
 % -- Capabilities in practice (fds, Capsicum, ocap, DIFC)
 % ---------------------------------------------------------------------
 
-@inproceedings{hardy1988confused,
-  author    = {{Hardy}},
+@article{hardy1988confused,
+  author    = {Hardy, Norm},
   title     = {{The Confused Deputy (or why capabilities might have been invented)}},
-  booktitle = {ACM SIGOPS Operating Systems Review 22(4):36-38},
+  journal   = {ACM SIGOPS Operating Systems Review},
+  volume    = {22},
+  number    = {4},
+  pages     = {36--38},
   year      = {1988},
-  doi       = {10.1145/54289.54294},
-  url       = {https://dl.acm.org/doi/10.1145/54289.54294}
+  doi       = {10.1145/54289.871709},
+  url       = {https://doi.org/10.1145/54289.871709}
 }
 
-@inproceedings{pike1993namespaces,
-  author    = {Pike and Presotto and Thompson and Trickey and Winterbottom},
+@article{pike1993namespaces,
+  author    = {Pike, Rob and Presotto, Dave and Thompson, Ken and Trickey, Howard and Winterbottom, Phil},
   title     = {{The Use of Name Spaces in Plan 9}},
-  booktitle = {ACM SIGOPS Operating Systems Review 27(2):72-76},
+  journal   = {ACM SIGOPS Operating Systems Review},
+  volume    = {27},
+  number    = {2},
+  pages     = {72--76},
   year      = {1993},
   doi       = {10.1145/155848.155861},
   url       = {https://plan9.io/sys/doc/names.html}
 }
 
-@inproceedings{pike1995plan9,
+@article{pike1995plan9,
   author    = {Pike and Presotto and Dorward and Flandrena and Thompson and Trickey and Winterbottom},
   title     = {{Plan 9 from Bell Labs}},
-  booktitle = {Computing Systems (USENIX) 8(3):221-254},
+  journal   = {Computing Systems},
+  volume    = {8},
+  number    = {3},
+  pages     = {221--254},
   year      = {1995},
   url       = {https://css.csail.mit.edu/6.824/2014/papers/plan9.pdf}
 }
@@ -1503,7 +1522,7 @@
 }
 
 @inproceedings{miller2003paradigm,
-  author    = {Miller and Shapiro},
+  author    = {Miller, Mark S. and Shapiro, Jonathan S.},
   title     = {{Paradigm Regained: Abstraction Mechanisms for Access Control}},
   booktitle = {ASIAN 2003, LNCS 2896, Springer},
   year      = {2003},
@@ -1528,7 +1547,7 @@
 }
 
 @inproceedings{elkaduwe2008sel4protect,
-  author    = {Elkaduwe and Klein and Elphinstone},
+  author    = {Elkaduwe, Dhammika and Klein, Gerwin and Elphinstone, Kevin},
   title     = {{Verified Protection Model of the seL4 Microkernel}},
   booktitle = {VSTTE 2008, LNCS 5295, pp.99-114},
   year      = {2008},
@@ -1553,11 +1572,14 @@
 }
 
 @article{watson2012capsicum_cacm,
-  author    = {Watson and Anderson and Laurie and Kennaway},
+  author    = {Watson, Robert N. M. and Anderson, Jonathan and Laurie, Ben and Kennaway, Kris},
   title     = {{A Taste of Capsicum: Practical Capabilities for UNIX}},
-  journal   = {Communications of the ACM 55(3):97-104},
+  journal   = {Communications of the ACM},
+  volume    = {55},
+  number    = {3},
+  pages     = {97--104},
   year      = {2012},
-  doi       = {10.1145/2093548.2093579},
+  doi       = {10.1145/2093548.2093572},
   url       = {https://research.google/pubs/a-taste-of-capsicum-practical-capabilities-for-unix/}
 }
 
@@ -1569,7 +1591,7 @@
 }
 
 @article{klein2014sel4tocs,
-  author    = {Klein and Andronick and Elphinstone and Murray and Sewell and Kolanski and Heiser},
+  author    = {Klein, Gerwin and Andronick, June and Elphinstone, Kevin and Murray, Toby and Sewell, Thomas and Kolanski, Rafal and Heiser, Gernot},
   title     = {{Comprehensive Formal Verification of an OS Microkernel}},
   journal   = {ACM TOCS 32(1), Article 2},
   year      = {2014},
@@ -1586,7 +1608,7 @@
 }
 
 @misc{miller_ses_endo,
-  author    = {{Miller et al. (Agoric; TC39)}},
+  author    = {Miller, Mark S. and others},
   title     = {{Hardened JavaScript (Secure ECMAScript, SES) and Endo}},
   howpublished = {TC39 SES proposal; endojs/endo},
   year      = {2020},
@@ -1618,7 +1640,7 @@
 }
 
 @manual{linux_capabilities7,
-  author    = {{Kerrisk (man-pages)}},
+  author    = {{Linux man-pages project}},
   title     = {{capabilities(7) Linux manual page}},
   organization = {Linux man-pages project},
   year      = {2024},
@@ -1630,7 +1652,7 @@
 % ---------------------------------------------------------------------
 
 @inproceedings{wahbe1993,
-  author    = {Wahbe and Lucco and Anderson and Graham},
+  author    = {Wahbe, Robert and Lucco, Steven and Anderson, Thomas E. and Graham, Susan L.},
   title     = {{Efficient Software-Based Fault Isolation}},
   booktitle = {ACM SOSP 1993, pp.203-216},
   year      = {1993},
@@ -1639,7 +1661,7 @@
 }
 
 @inproceedings{liedtke1995,
-  author    = {{Liedtke}},
+  author    = {Liedtke, J.},
   title     = {{On Microkernel Construction}},
   booktitle = {ACM SOSP 1995},
   year      = {1995},
@@ -1648,12 +1670,13 @@
 }
 
 @inproceedings{cyclone2002,
-  author    = {Grossman and Morrisett and Jim and Hicks and Wang and Cheney},
+  author    = {Grossman, Dan and Morrisett, Greg and Jim, Trevor and Hicks, Michael and Wang, Yanling and Cheney, James},
   title     = {{Region-Based Memory Management in Cyclone}},
-  booktitle = {ACM PLDI 2002, pp.282-293},
+  booktitle = {ACM PLDI 2002},
+  pages     = {282--293},
   year      = {2002},
-  doi       = {10.1145/512529.512558},
-  url       = {https://doi.org/10.1145/512529.512558}
+  doi       = {10.1145/512529.512563},
+  url       = {https://doi.org/10.1145/512529.512563}
 }
 
 @inproceedings{provos2003privsep,
@@ -1665,7 +1688,7 @@
 }
 
 @inproceedings{abadi2005cfi,
-  author    = {Abadi and Budiu and Erlingsson and Ligatti},
+  author    = {Abadi, Mart{\'\i}n and Budiu, Mihai and Erlingsson, {\'U}lfar and Ligatti, Jay},
   title     = {{Control-Flow Integrity: Principles, Implementations, and Applications}},
   booktitle = {ACM CCS 2005},
   year      = {2005},
@@ -1674,18 +1697,22 @@
 }
 
 @inproceedings{asbestos2005,
-  author    = {Efstathopoulos and Krohn and VanDeBogart and Frey and Ziegler and Kohler and Mazieres and Kaashoek and Morris},
+  author    = {Efstathopoulos, Petros and Krohn, Maxwell and VanDeBogart, Steve and Frey, Cliff and Ziegler, David and Kohler, Eddie and Mazi{\`e}res, David and Kaashoek, Frans and Morris, Robert},
   title     = {{Labels and Event Processes in the Asbestos Operating System}},
-  booktitle = {ACM SOSP 2005, pp.17-30},
+  booktitle = {ACM SOSP 2005},
+  pages     = {17--30},
   year      = {2005},
-  doi       = {10.1145/1095810.1095816},
-  url       = {https://doi.org/10.1145/1095810.1095816}
+  doi       = {10.1145/1095810.1095813},
+  url       = {https://doi.org/10.1145/1095810.1095813}
 }
 
-@inproceedings{ccured2005,
-  author    = {Necula and Condit and Harren and McPeak and Weimer},
-  title     = {{CCured: Type-Safe Retrofitting of Legacy Code}},
-  booktitle = {ACM TOPLAS 27(3), pp.477-526},
+@article{ccured2005,
+  author    = {Necula, George C. and Condit, Jeremy and Harren, Matthew and McPeak, Scott and Weimer, Westley},
+  title     = {{CCured: Type-Safe Retrofitting of Legacy Software}},
+  journal   = {ACM Transactions on Programming Languages and Systems},
+  volume    = {27},
+  number    = {3},
+  pages     = {477--526},
   year      = {2005},
   doi       = {10.1145/1065887.1065892},
   url       = {https://doi.org/10.1145/1065887.1065892}
@@ -1700,7 +1727,7 @@
 }
 
 @inproceedings{flume2007,
-  author    = {Krohn and Yip and Brodsky and Cliffer and Kaashoek and Kohler and Morris},
+  author    = {Krohn, Maxwell and Yip, Alexander and Brodsky, Micah and Cliffer, Natan and Kaashoek, M. Frans and Kohler, Eddie and Morris, Robert},
   title     = {{Information Flow Control for Standard OS Abstractions}},
   booktitle = {ACM SOSP 2007, pp.321-334},
   year      = {2007},
@@ -1725,7 +1752,7 @@
 }
 
 @inproceedings{barrelfish2009,
-  author    = {Baumann and Barham and Dagand and Harris and Isaacs and Peter and Roscoe and Schuepbach and Singhania},
+  author    = {Baumann, Andrew and Barham, Paul and Dagand, Pierre-Evariste and Harris, Tim and Isaacs, Rebecca and Peter, Simon and Roscoe, Timothy and Sch{\"u}pbach, Adrian and Singhania, Akhilesh},
   title     = {{The Multikernel: A New OS Architecture for Scalable Multicore Systems}},
   booktitle = {ACM SOSP 2009, pp.29-44},
   year      = {2009},
@@ -1734,7 +1761,7 @@
 }
 
 @inproceedings{nativeclient2009,
-  author    = {Yee and Sehr and Dardyk and Chen and Muth and Ormandy and Okasaka and Narula and Fullagar},
+  author    = {Yee, Bennet and Sehr, David and Dardyk, Gregory and Chen, J. Bradley and Muth, Robert and Ormandy, Tavis and Okasaka, Shiki and Narula, Neha and Fullagar, Nicholas},
   title     = {{Native Client: A Sandbox for Portable, Untrusted x86 Native Code}},
   booktitle = {IEEE S\&P 2009, pp.79-93},
   year      = {2009},
@@ -1751,12 +1778,12 @@
 }
 
 @inproceedings{sgx_hasp2013,
-  author    = {Anati and Gueron and Johnson and Scarlata},
+  author    = {McKeen, Frank and Alexandrovich, Ilya and Berenzon, Alex and Rozas, Carlos V. and Shafi, Hisham and Shanbhogue, Vedvyas and Savagaonkar, Uday R.},
   title     = {{Innovative Instructions and Software Model for Isolated Execution}},
-  booktitle = {HASP 2013},
+  booktitle = {Proceedings of the 2nd International Workshop on Hardware and Architectural Support for Security and Privacy (HASP 2013)},
   year      = {2013},
-  doi       = {10.1145/2516749.2516750},
-  url       = {https://doi.org/10.1145/2516749.2516750}
+  doi       = {10.1145/2487726.2488368},
+  url       = {https://doi.org/10.1145/2487726.2488368}
 }
 
 @inproceedings{sok_eternal_war2013,
@@ -1769,11 +1796,12 @@
 }
 
 @techreport{lowrisc_tagged_mem,
-  author    = {{Bradbury, Mullins, Song et al. (Cambridge / lowRISC)}},
+  author    = {{lowRISC project}},
   title     = {{Tagged Memory and Minion Cores in the lowRISC SoC}},
   institution = {lowRISC-MEMO 2014-001},
   year      = {2014},
-  url       = {https://www.cl.cam.ac.uk/~jrrk2/downloads/lowRISC-memo-2014-001.pdf}
+  url       = {https://www.cl.cam.ac.uk/~jrrk2/downloads/lowRISC-memo-2014-001.pdf},
+  note      = {Personal authors not verified}
 }
 
 @misc{seaborn2015exploiting,
@@ -1795,7 +1823,7 @@
 }
 
 @inproceedings{pump2015,
-  author    = {Dhawan and Hritcu and Rubin and Vasilakis and Chiricescu and Smith and Knight and Pierce and DeHon},
+  author    = {Dhawan, Udit and Hritcu, Catalin and Rubin, Raphael and Vasilakis, Nikos and Chiricescu, Silviu and Smith, Jonathan M. and Knight, Thomas F. and Pierce, Benjamin C. and DeHon, Andre},
   title     = {{Architectural Support for Software-Defined Metadata Processing}},
   booktitle = {ASPLOS 2015, pp.487-502},
   year      = {2015},
@@ -1844,16 +1872,17 @@
 }
 
 @inproceedings{shreds2016,
-  author    = {Chen and Reymondjohnson and Sun and Lu},
+  author    = {Chen, Yaohui and Reymondjohnson, Sebassujeen and Sun, Zhichuang and Lu, Long},
   title     = {{Shreds: Fine-Grained Execution Units with Private Memory}},
-  booktitle = {IEEE S\&P 2016, pp.56-71},
+  booktitle = {IEEE S\&P 2016},
+  pages     = {56--71},
   year      = {2016},
-  doi       = {10.1109/SP.2016.13},
+  doi       = {10.1109/SP.2016.12},
   url       = {https://ieeexplore.ieee.org/document/7546528}
 }
 
 @inproceedings{smv2016,
-  author    = {Hsu and Hoffman and Eugster and Payer},
+  author    = {Hsu, Terry Ching-Hsiang and Hoffman, Kevin and Eugster, Patrick and Payer, Mathias},
   title     = {{Enforcing Least Privilege Memory Views for Multithreaded Applications}},
   booktitle = {ACM CCS 2016},
   year      = {2016},
@@ -1871,30 +1900,33 @@
 }
 
 @inproceedings{dovercoreguard2017,
-  author    = {Sullivan and DeHon and Milburn and Boling and Ciaffi and Rosenberg and Sutherland},
+  author    = {Sullivan, Gregory T. and DeHon, Andre and Milburn, Steven and Boling, Eli and Ciaffi, Marco and Rosenberg, Jothy and Sutherland, Andrew},
   title     = {{The Dover Inherently Secure Processor}},
   booktitle = {IEEE HST 2017},
+  pages     = {1--5},
   year      = {2017},
-  doi       = {10.1109/THS.2017.7943468},
-  url       = {https://doi.org/10.1109/THS.2017.7943468}
+  doi       = {10.1109/THS.2017.7943502},
+  url       = {https://doi.org/10.1109/THS.2017.7943502}
 }
 
 @inproceedings{komodo2017,
-  author    = {Ferraiuolo and Baumann and Hawblitzel and Parno},
+  author    = {Ferraiuolo, Andrew and Baumann, Andrew and Hawblitzel, Chris and Parno, Bryan},
   title     = {{Komodo: Using Verification to Disentangle Secure-Enclave Hardware from Software}},
-  booktitle = {ACM SOSP 2017, pp.287-305},
+  booktitle = {ACM SOSP 2017},
+  pages     = {287--305},
   year      = {2017},
-  doi       = {10.1145/3132747.3132773},
-  url       = {https://doi.org/10.1145/3132747.3132773}
+  doi       = {10.1145/3132747.3132782},
+  url       = {https://doi.org/10.1145/3132747.3132782}
 }
 
 @inproceedings{checkedc2018,
-  author    = {Elliott and Ruef and Hicks and Tarditi},
+  author    = {Elliott, Archibald Samuel and Ruef, Andrew and Hicks, Michael and Tarditi, David},
   title     = {{Checked C: Making C Safe by Extension}},
   booktitle = {IEEE SecDev 2018},
+  pages     = {53--60},
   year      = {2018},
-  doi       = {10.1109/SecDev.2018.00009},
-  url       = {https://doi.org/10.1109/SecDev.2018.00009}
+  doi       = {10.1109/SecDev.2018.00015},
+  url       = {https://doi.org/10.1109/SecDev.2018.00015}
 }
 
 @inproceedings{meltdown2018,
@@ -1914,7 +1946,7 @@
 }
 
 @inproceedings{califorms2019,
-  author    = {Sasaki and Arroyo and Bhat and Ziad and Sinha and Sethumadhavan},
+  author    = {Sasaki, Hiroshi and Arroyo, Miguel A. and {Ibn Ziad}, Mohamed Tarek and Bhat, Koustubha and Sinha, Kanad and Sethumadhavan, Simha},
   title     = {{Practical Byte-Granular Memory Blacklisting using Califorms}},
   booktitle = {MICRO 2019},
   year      = {2019},
@@ -1955,7 +1987,7 @@
 }
 
 @inproceedings{spectre2019,
-  author    = {Kocher and Horn and Fogh and Genkin and Gruss and Haas and Hamburg and Lipp and Mangard and Prescher and Schwarz and Yarom},
+  author    = {Kocher, Paul and Horn, Jann and Fogh, Anders and Genkin, Daniel and Gruss, Daniel and Haas, Werner and Hamburg, Mike and Lipp, Moritz and Mangard, Stefan and Prescher, Thomas and Schwarz, Michael and Yarom, Yuval},
   title     = {{Spectre Attacks: Exploiting Speculative Execution}},
   booktitle = {IEEE S\&P 2019, pp.1-19},
   year      = {2019},
@@ -1964,7 +1996,7 @@
 }
 
 @inproceedings{timberv2019,
-  author    = {Weiser and Werner and Brasser and Malenko and Mangard and Sadeghi},
+  author    = {Weiser, Samuel and Werner, Mario and Brasser, Ferdinand and Malenko, Maja and Mangard, Stefan and Sadeghi, Ahmad-Reza},
   title     = {{TIMBER-V: Tag-Isolated Memory Bringing Fine-grained Enclaves to RISC-V}},
   booktitle = {NDSS 2019},
   year      = {2019},
@@ -1973,12 +2005,13 @@
 }
 
 @inproceedings{xmp2019,
-  author    = {Proskurin and Momeu and Ghavamnia and Kemerlis and Polychronakis},
+  author    = {Proskurin, Sergej and Momeu, Marius and Ghavamnia, Seyedhamed and Kemerlis, Vasileios P. and Polychronakis, Michalis},
   title     = {{xMP: Selective Memory Protection for Kernel and User Space}},
-  booktitle = {ACM CCS 2019, pp.785-799},
-  year      = {2019},
-  doi       = {10.1145/3319535.3354202},
-  url       = {https://doi.org/10.1145/3319535.3354202}
+  booktitle = {IEEE Symposium on Security and Privacy (S\&P 2020)},
+  pages     = {563--577},
+  year      = {2020},
+  doi       = {10.1109/SP40000.2020.00041},
+  url       = {https://doi.org/10.1109/SP40000.2020.00041}
 }
 
 @inproceedings{donky2020,
@@ -1990,7 +2023,7 @@
 }
 
 @inproceedings{keystone2020,
-  author    = {Lee and Kohlbrenner and Shinde and Asanovic and Song},
+  author    = {Lee, Dayeol and Kohlbrenner, David and Shinde, Shweta and Asanovi{\'c}, Krste and Song, Dawn},
   title     = {{Keystone: An Open Framework for Architecting Trusted Execution Environments}},
   booktitle = {EuroSys 2020},
   year      = {2020},
@@ -1999,12 +2032,13 @@
 }
 
 @inproceedings{markus2020,
-  author    = {Ainsworth and Jones},
+  author    = {Ainsworth, Sam and Jones, Timothy M.},
   title     = {{MarkUs: Drop-in use-after-free prevention for low-level languages}},
   booktitle = {IEEE S\&P 2020},
+  pages     = {578--591},
   year      = {2020},
-  doi       = {10.1109/SP40000.2020.00095},
-  url       = {https://doi.org/10.1109/SP40000.2020.00095}
+  doi       = {10.1109/SP40000.2020.00058},
+  url       = {https://doi.org/10.1109/SP40000.2020.00058}
 }
 
 @inproceedings{pkupitfalls2020,
@@ -2024,12 +2058,13 @@
 }
 
 @inproceedings{rust_unsafe2020,
-  author    = {Evans and Campbell and Soffa},
+  author    = {Evans, Ana Nora and Campbell, Bradford and Soffa, Mary Lou},
   title     = {{Is Rust Used Safely by Software Developers}},
   booktitle = {ICSE 2020},
+  pages     = {246--257},
   year      = {2020},
-  doi       = {10.1145/3377811.3380382},
-  url       = {https://doi.org/10.1145/3377811.3380382}
+  doi       = {10.1145/3377811.3380413},
+  url       = {https://doi.org/10.1145/3377811.3380413}
 }
 
 @inproceedings{ender2020unpatchable,
@@ -2053,7 +2088,7 @@
 }
 
 @inproceedings{lemay2021c3,
-  author    = {{LeMay, Rakshit, Deutsch, Durham, Ghosh, Nori, Gaur, Weiler, Sultana, Grewal, Subramoney (Intel)}},
+  author    = {LeMay, Michael and Rakshit, Joydeep and Deutsch, Sergej and Durham, David M. and Ghosh, Santosh and Nori, Anant and Gaur, Jayesh and Weiler, Andrew and Sultana, Salmin and Grewal, Karanvir and Subramoney, Sreenivas},
   title     = {{Cryptographic Capability Computing}},
   booktitle = {MICRO 2021},
   year      = {2021},
@@ -2062,12 +2097,13 @@
 }
 
 @inproceedings{nofat2021,
-  author    = {Ziad and Arroyo and Manzhosov and Piersma and Sethumadhavan},
+  author    = {{Ibn Ziad}, Mohamed Tarek and Arroyo, Miguel A. and Manzhosov, Evgeny and Piersma, Ryan and Sethumadhavan, Simha},
   title     = {{No-FAT: Architectural Support for Low Overhead Memory Safety Checks}},
   booktitle = {ISCA 2021},
+  pages     = {916--929},
   year      = {2021},
-  doi       = {10.1109/ISCA52012.2021.00064},
-  url       = {https://doi.org/10.1109/ISCA52012.2021.00064}
+  doi       = {10.1109/ISCA52012.2021.00076},
+  url       = {https://doi.org/10.1109/ISCA52012.2021.00076}
 }
 
 @inproceedings{penglai2021,
@@ -2111,7 +2147,7 @@
 }
 
 @inproceedings{pacman2022,
-  author    = {Ravichandran and Na and Lang and Yan},
+  author    = {Ravichandran, Joseph and Na, Weon Taek and Lang, Jay and Yan, Mengjia},
   title     = {{PACMAN: Attacking ARM Pointer Authentication with Speculative Execution}},
   booktitle = {ISCA 2022, pp.685-698},
   year      = {2022},
@@ -2120,11 +2156,13 @@
 }
 
 @misc{mte_projectzero2023,
-  author    = {{Brand et al. (Google Project Zero)}},
-  title     = {{MTE As Implemented (blog series, 4 parts)}},
-  howpublished = {Google Project Zero},
+  author    = {Brand, Mark},
+  title     = {{MTE} As Implemented, Part 1: Implementation Testing},
+  howpublished = {Google Project Zero blog},
   year      = {2023},
-  url       = {https://projectzero.google/2023/08/mte-as-implemented-part-1.html}
+  month     = aug,
+  url       = {https://projectzero.google/2023/08/mte-as-implemented-part-1.html},
+  note      = {First post of a Project Zero blog series on Arm MTE}
 }
 
 @misc{filc2024,
@@ -2136,11 +2174,15 @@
 }
 
 @inproceedings{tiktag2024,
-  author    = {Kim and Park and Roh and Chung and Lee and Kim and Lee},
-  title     = {{TikTag: Breaking ARM Memory Tagging Extension with Speculative Execution}},
-  booktitle = {arXiv:2406.08719; Black Hat USA 2024},
-  year      = {2024},
-  url       = {https://arxiv.org/abs/2406.08719}
+  author    = {Kim, Juhee and Park, Jinbum and Roh, Sihyeon and Chung, Jaeyoung and Lee, Youngjoo and Kim, Taesoo and Lee, Byoungyoung},
+  title     = {{TikTag: Breaking ARM's Memory Tagging Extension with Speculative Execution}},
+  booktitle = {2025 IEEE Symposium on Security and Privacy (SP)},
+  pages     = {4063--4081},
+  year      = {2025},
+  month     = may,
+  doi       = {10.1109/SP61157.2025.00039},
+  url       = {https://doi.org/10.1109/SP61157.2025.00039},
+  note      = {Also arXiv:2406.08719 and Black Hat USA 2024}
 }
 
 @article{brohet2024survey,
@@ -2229,18 +2271,20 @@
 }
 
 @inproceedings{berstis1980security,
-  author    = {Viktors Berstis},
+  author    = {Berstis, Viktors},
   title     = {{Security and Protection of Data in the IBM System/38}},
-  booktitle = {8th International Symposium on Computer Architecture (ISCA), pp.245-252},
+  booktitle = {Proceedings of the 7th Annual Symposium on Computer Architecture (ISCA '80)},
+  pages     = {245--252},
   year      = {1980},
   doi       = {10.1145/800053.801932},
   url       = {https://doi.org/10.1145/800053.801932}
 }
 
 @inproceedings{houdek1981system38,
-  author    = {M. E. Houdek and F. G. Soltis and R. L. Hoffman},
+  author    = {Houdek, M. E. and Soltis, F. G. and Hoffman, R. L.},
   title     = {{IBM System/38 Support for Capability-Based Addressing}},
-  booktitle = {8th International Symposium on Computer Architecture (ISCA), pp.341-348},
+  booktitle = {Proceedings of the 8th Annual Symposium on Computer Architecture (ISCA '81)},
+  pages     = {341--348},
   year      = {1981},
   url       = {https://dl.acm.org/doi/10.5555/800052.801885}
 }
@@ -2273,7 +2317,7 @@
 }
 
 @article{colwell1985instruction,
-  author    = {Robert P. Colwell and Charles Y. Hitchcock III and E. Douglas Jensen and H. M. Brinkley Sprunt and Charles P. Kollar},
+  author    = {Colwell, Robert P. and Hitchcock, III, Charles Y. and Jensen, E. Douglas and Sprunt, H. M. Brinkley and Kollar, Charles P.},
   title     = {{Instruction Sets and Beyond: Computers, Complexity, and Controversy}},
   journal   = {IEEE Computer},
   volume    = {18},
@@ -2355,8 +2399,10 @@
   author    = {{CTSRD-CHERI}},
   title     = {{CTSRD-CHERI/llvm-project (CHERI LLVM/Clang/LLD)}},
   howpublished = {GitHub},
-  year      = {2016},
-  url       = {https://github.com/CTSRD-CHERI/llvm-project}
+  year      = {2019},
+  url       = {https://github.com/CTSRD-CHERI/llvm-project},
+  ids       = {ctsrd_cheri_llvm},
+  note      = {GitHub repository created in February 2019 (cheribuild target llvm); the Morello toolchain is built from a separate fork maintained by the Morello project}
 }
 
 @misc{ctsrd_qemu,
@@ -2432,7 +2478,7 @@
 }
 
 @misc{ctsrd_cheriexercises,
-  author    = {{Watson; Davis; Filardo; Clarke; Baldwin}},
+  author    = {{CTSRD-CHERI project}},
   title     = {{CTSRD-CHERI/cheri-exercises}},
   howpublished = {GitHub},
   year      = {2021},
@@ -2457,7 +2503,7 @@
 }
 
 @inproceedings{fuchs2024safe_speculation,
-  author    = {Fuchs and Woodruff and Rugg and Joannou and Clarke and Baldwin and Davis and Neumann and Watson and Moore},
+  author    = {Fuchs, Franz A. and Woodruff, Jonathan and Rugg, Peter and Joannou, Alexandre and Clarke, Jessica and Baldwin, John and Davis, Brooks and Neumann, Peter G. and Watson, Robert N. M. and Moore, Simon W.},
   title     = {{Safe Speculation for CHERI}},
   booktitle = {IEEE ICCD 2024},
   year      = {2024},
@@ -2466,17 +2512,21 @@
 }
 
 @misc{kurd2024standard,
-  author    = {Kurd and Tariq},
-  title     = {{Lets make a standard for CHERI-RISC-V}},
-  howpublished = {RISC-V Summit 2024},
+  author    = {Kurd, Tariq},
+  title     = {{Let's} Make a Standard for {CHERI-RISC-V}},
+  howpublished = {Talk at the RISC-V Summit North America, Santa Clara, CA},
   year      = {2024},
-  url       = {https://hosted-files.sched.co/riscvsummit2024}
+  month     = oct,
+  url       = {https://hosted-files.sched.co/riscvsummit2024/05/2024%20October%20RVI%20Santa%20Clara%20Tariq%20Kurd%20CHERI%20Standardisation.pdf}
 }
 
-@inproceedings{watson2024cheri_scale,
-  author    = {Watson and Robert N. M.; Chisnall and David; Clarke and Jessica; Davis and Brooks; Filardo and Nathaniel Wesley; Laurie and Ben; Moore and Simon W.; Neumann and Peter G.; Richardson and Alexander; Sewell and Peter; Witaszczyk and Konrad; Woodruff and Jonathan},
+@article{watson2024cheri_scale,
+  author    = {Watson, Robert N. M. and Chisnall, David and Clarke, Jessica and Davis, Brooks and Filardo, Nathaniel Wesley and Laurie, Ben and Moore, Simon W. and Neumann, Peter G. and Richardson, Alexander and Sewell, Peter and Witaszczyk, Konrad and Woodruff, Jonathan},
   title     = {{CHERI: Hardware-Enabled C/C++ Memory Protection at Scale}},
-  booktitle = {IEEE Security \& Privacy 22(4):50-61},
+  journal   = {IEEE Security \& Privacy},
+  volume    = {22},
+  number    = {4},
+  pages     = {50--61},
   year      = {2024},
   doi       = {10.1109/MSEC.2024.3396701},
   url       = {https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/20240419-ieeesp-cheri-memory-safety.pdf}
@@ -2679,13 +2729,18 @@
   url     = {https://arxiv.org/abs/2508.15576}
 }
 
-@inproceedings{rousseau2026cerisier,
+@article{rousseau2026cerisier,
   author    = {Rousseau, June and Carnier, Denis and Van Strydonck, Thomas
                and Keuchel, Steven and Devriese, Dominique and Birkedal, Lars},
   title     = {{Cerisier}: A Program Logic for Attestation in a Capability Machine},
-  booktitle = {Proc. ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI 2026); arXiv:2604.13638},
+  journal   = {Proceedings of the ACM on Programming Languages},
+  volume    = {10},
+  number    = {PLDI},
+  pages     = {1004--1028},
   year      = {2026},
-  url       = {https://arxiv.org/abs/2604.13638}
+  doi       = {10.1145/3808287},
+  url       = {https://doi.org/10.1145/3808287},
+  note      = {PLDI 2026; also arXiv:2604.13638}
 }
 
 @inproceedings{amar2025cheriot_rtos,
@@ -2846,13 +2901,16 @@
   url     = {https://arxiv.org/abs/2603.05645}
 }
 
-@misc{guzairov2026security,
+@inproceedings{guzairov2026security,
   author       = {Guzairov, Dariy and Potanin, Alex and Kell, Stephen and Tiu, Alwen},
   title        = {A Security Analysis of {CheriBSD} and {Morello} {Linux}},
-  howpublished = {arXiv:2601.19074},
+  booktitle    = {Computer Security -- ESORICS 2026, Lecture Notes in Computer Science},
+  pages        = {622--641},
   year         = {2026},
-  month        = jan,
-  url          = {https://arxiv.org/abs/2601.19074}
+  month        = oct,
+  doi          = {10.1007/978-3-032-38692-2_31},
+  url          = {https://doi.org/10.1007/978-3-032-38692-2_31},
+  note         = {Also arXiv:2601.19074}
 }
 
 @inproceedings{gulmez2025moncheri,
@@ -2914,14 +2972,17 @@
   url          = {https://arxiv.org/abs/2608.26367}
 }
 
-@misc{wang2026poisoncap,
+@inproceedings{wang2026poisoncap,
   author       = {Wang, Yuecheng and Woodruff, Jonathan and Mazzinghi, Alfredo and Rugg, Peter
                   and Joannou, Alexandre and Stark, Samuel W. and Watson, Robert N. M. and Moore, Simon W.},
   title        = {{PoisonCap}: Efficient Hierarchical Temporal Safety for {CHERI}},
-  howpublished = {arXiv:2605.13210},
+  booktitle    = {Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS '26)},
+  pages        = {3519--3533},
   year         = {2026},
-  month        = may,
-  url          = {https://arxiv.org/abs/2605.13210}
+  month        = nov,
+  doi          = {10.1145/3830454.3846616},
+  url          = {https://doi.org/10.1145/3830454.3846616},
+  note         = {Also arXiv:2605.13210}
 }
 
 @misc{wang2026cherid,
@@ -2943,14 +3004,17 @@
   url          = {https://arxiv.org/abs/2609.11590}
 }
 
-@misc{song2026scheri,
+@inproceedings{song2026scheri,
   author       = {Song, Shixin and Davoli, Davide and Storme, Elias and Bognar, Marton
                   and Devriese, Dominique and Piessens, Frank and Rezk, Tamara},
   title        = {{SCHERI}: Provably Secure Speculation Under the Constant-Time Policy for {CHERI}},
-  howpublished = {arXiv:2609.17399},
+  booktitle    = {Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS '26)},
+  pages        = {1207--1221},
   year         = {2026},
-  month        = sep,
-  url          = {https://arxiv.org/abs/2609.17399}
+  month        = nov,
+  doi          = {10.1145/3830454.3846718},
+  url          = {https://doi.org/10.1145/3830454.3846718},
+  note         = {Also arXiv:2609.17399}
 }
 
 @article{meignanmasson2026database,
@@ -3078,15 +3142,17 @@
   url          = {https://arxiv.org/abs/2005.05944}
 }
 
-@misc{ferraro2025network,
+@inproceedings{ferraro2025network,
   author       = {Ferraro, Donato and Bastoni, Andrea and Zuepke, Alexander
                   and Marongiu, Andrea},
   title        = {{Enabling Security on the Edge: A CHERI Compartmentalized Network Stack}},
-  howpublished = {arXiv:2507.04818 [cs.ET]},
+  booktitle    = {2025 Design, Automation \& Test in Europe Conference (DATE)},
+  pages        = {1--7},
   year         = {2025},
-  month        = jul,
-  url          = {https://arxiv.org/abs/2507.04818},
-  note         = {[UNVERIFIED: the arXiv comments state acceptance at DATE 2025]}
+  month        = mar,
+  doi          = {10.23919/DATE64628.2025.10992964},
+  url          = {https://doi.org/10.23919/DATE64628.2025.10992964},
+  note         = {Also arXiv:2507.04818}
 }
 
 @misc{huyghebaert2020uninitialized,
@@ -3100,15 +3166,16 @@
   note         = {Technical report, as described in its abstract}
 }
 
-@misc{kressel2023tradeoffs,
+@inproceedings{kressel2023tradeoffs,
   author       = {Kressel, John Alistair and Lefeuvre, Hugo and Olivier, Pierre},
   title        = {{Software Compartmentalization Trade-Offs with Hardware Capabilities}},
-  howpublished = {arXiv:2309.11332 [cs.CR]},
+  booktitle    = {Proceedings of the 12th Workshop on Programming Languages and Operating Systems (PLOS '23)},
+  pages        = {49--57},
   year         = {2023},
-  month        = sep,
-  url          = {https://arxiv.org/abs/2309.11332},
-  note         = {[UNVERIFIED: the arXiv comments name the 12th Workshop on Programming
-                  Languages and Operating Systems (PLOS 2023)]}
+  month        = oct,
+  doi          = {10.1145/3623759.3624550},
+  url          = {https://doi.org/10.1145/3623759.3624550},
+  note         = {Also arXiv:2309.11332}
 }
 
 @misc{lowther2023bytecode,
@@ -3144,16 +3211,17 @@
                   the Phelma engineering school]}
 }
 
-@misc{safronov2024iot,
+@inproceedings{safronov2024iot,
   author       = {Safronov, Vadim and Bostan, Ionut and Allott, Nicholas and Martin, Andrew},
   title        = {{How Memory-Safe is IoT? Assessing the Impact of Memory-Protection
                   Solutions for Securing Wireless Gateways}},
-  howpublished = {arXiv:2411.01377 [cs.CR]},
+  booktitle    = {Proceedings of the 14th International Conference on the Internet of Things (IoT 2024)},
+  pages        = {261--266},
   year         = {2024},
   month        = nov,
-  url          = {https://arxiv.org/abs/2411.01377},
-  note         = {[UNVERIFIED: the arXiv comments state acceptance at the IoT4safety '24
-                  workshop, in the ACM IoT '24 proceedings]}
+  doi          = {10.1145/3703790.3703820},
+  url          = {https://doi.org/10.1145/3703790.3703820},
+  note         = {IoT4safety '24 workshop paper in the IoT 2024 proceedings; also arXiv:2411.01377}
 }
 
 @misc{schmitz2026gem5,
@@ -3179,15 +3247,14 @@
                   KTH Royal Institute of Technology]}
 }
 
-@misc{yu2023capstone,
+@inproceedings{yu2023capstone,
   author       = {Yu, Jason Zhijingcheng and Watt, Conrad and Badole, Aditya
                   and Carlson, Trevor E. and Saxena, Prateek},
-  title        = {{Capstone: A Capability-based Foundation for Trustless Secure Memory Access
-                  (Extended Version)}},
-  howpublished = {arXiv:2302.13863 [cs.CR]},
+  title        = {{Capstone: A Capability-based Foundation for Trustless Secure Memory Access}},
+  booktitle    = {32nd USENIX Security Symposium (USENIX Security 23)},
+  pages        = {787--804},
   year         = {2023},
-  month        = feb,
-  url          = {https://arxiv.org/abs/2302.13863},
-  note         = {[UNVERIFIED: the arXiv comments describe an extended version of a paper at
-                  the 32nd USENIX Security Symposium, 2023]}
+  month        = aug,
+  url          = {https://www.usenix.org/conference/usenixsecurity23/presentation/yu-jason},
+  note         = {Extended version: arXiv:2302.13863}
 }

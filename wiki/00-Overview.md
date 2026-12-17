@@ -12,9 +12,10 @@
 
 ## 1. The problem CHERI addresses
 
-Memory-safety bugs (buffer overflows, use-after-free, pointer corruption) remain the dominant
-class of exploited vulnerabilities — around **two-thirds** of serious CVEs in large C/C++
-codebases (`joly2020cheri_security`). The conventional MMU/page model protects at 4 KiB
+Memory-safety bugs (buffer overflows, use-after-free, pointer corruption) remain a leading class
+of exploited vulnerabilities in large C/C++ codebases: spatial-safety bugs alone made up 39% of
+the vulnerabilities reported to Microsoft's Security Response Center (MSRC) in 2019
+(`joly2020cheri_security`). The conventional MMU/page model protects at 4 KiB
 granularity between address spaces, which is far too coarse for **per-pointer** safety or for
 cheap **in-address-space** compartmentalisation. CHERI targets exactly this gap
 (`watson2024cheri_scale`).

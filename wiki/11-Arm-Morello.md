@@ -58,8 +58,10 @@ Morello runs a full CHERI software stack (→ [04](04-Software-Stack.md)):
 
 - **CheriBSD** — the reference OS, with pure-capability and hybrid ABIs, capability revocation, and
   library compartmentalisation (`watson_cheribsd_guide`).
-- **CHERI Clang/LLVM/LLD** — the shared toolchain across Arm and RISC-V targets
-  (`ctsrd_cheri_llvm`, `watson2020cheri_cc_guide`).
+- **CHERI Clang/LLVM/LLD** — CHERI-RISC-V builds use the CTSRD-CHERI repository (`ctsrd_llvm`),
+  while Morello builds use a separate fork maintained by the Morello project (see the
+  [tools index](../references/repos-tools.md#arm-morello--cheri-armv8-a)); the CHERI C/C++
+  programming guide covers both (`watson2020chericcpp`).
 - **Morello Linux** — a purecap Linux effort with the **PCuABI** pure-capability user ABI and a
   Debian-derived userland (`morello_linux_site`).
 - **Android on Morello** — a headless, purecap port of Android 11 running on Arm's fixed virtual
@@ -70,10 +72,13 @@ Morello runs a full CHERI software stack (→ [04](04-Software-Stack.md)):
 Morello is where CHERI's real hardware costs are measured. Cambridge's early microarchitecture
 study reports SPEC-class results and isolates capability overheads (`watson2023morello_perf`,
 UCAM-CL-TR-986). An independent 2025 characterisation, **"Sweet or Sour CHERI"**, attributes most
-purecap overhead to the extra **memory traffic** of 128-bit capabilities (roughly 0 to 1.65×
-depending on pointer intensity) rather than core logic (`sun2025sweet_sour`, IISWC 2025) — a result
-that generalises to any 128-bit-capability ISA, RISC-V included. Caveat: Morello is a *prototype*
-not a product, so absolute numbers overstate a tuned design's cost.
+purecap overhead to the extra **memory traffic** of 128-bit capabilities (negligible to ~165% over
+hybrid code on SPEC CPU2017, depending on pointer intensity) rather than core logic
+(`sun2025sweet_sour`, IISWC 2025). Wider pointers can create similar memory pressure on any
+128-bit-capability ISA, RISC-V included, but the magnitude and dominant causes depend on the
+workload and implementation. Caveat: Morello is a *prototype*, not a product, and its
+measurements should not be used to predict the cost of later implementations
+(`watson2023morello_perf`).
 
 ## 6. Speculative-execution security
 

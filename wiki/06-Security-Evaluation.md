@@ -11,9 +11,13 @@
 
 How well does CHERI actually defend? This page separates **architectural guarantees** (proved,
 enforced by hardware) from **software-dependent** protections (contingent on how capabilities are
-used). The headline empirical result: Microsoft's MSRC estimated CHERI would **deterministically
-mitigate at least two-thirds** of the memory-safety vulnerabilities in a year of Microsoft's data
-(`joly2020cheri_security`).
+used). The headline empirical result is a retrospective estimate by Microsoft's MSRC: with
+CheriBSD's default configuration, CHERI would have **deterministically mitigated about 31%** of
+the vulnerabilities reported to MSRC in 2019, **over 43%** with automatic stack and heap
+initialisation, and **at least 67%** in a scenario where a Cornucopia-style temporal-safety
+mechanism also stopped 80% of use-after-free bugs (`joly2020cheri_security`). These are the report's summary
+figures, stated against all vulnerabilities reported to MSRC that year; its detailed count gives
+the 31% as 204 of 655 cases classified as memory-safety issues.
 
 ## 1. Threat model & guarantees
 

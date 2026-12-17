@@ -33,14 +33,14 @@ remain the yardstick against which CHERI's guarantees are measured (`saltzer1975
 A first wave of machines built capabilities directly into hardware:
 
 - **Plessey System 250** (1972) — arguably the first operational hardware capability machine,
-  built for telephone-exchange reliability (`neumann1972plessey`, `levy1984capability`).
+  built for telephone-exchange reliability (`levy1984capability`).
 - **Cambridge CAP Computer** (1977–79) — the first tagged-capability machine to host a complete
   operating system, documented definitively by Wilkes and Needham (`needham1977cambridge`,
   `wilkes1979cambridge`).
 - **IBM System/38** (1978) / AS/400 — the first *commercially successful* capability machine,
-  using tagged single-level-store pointers (`soltis1981architecture`, `houdek1981system38`,
-  `berstis1980security`); its 40-year run as AS/400→IBM i is documented by its chief architect
-  (`soltis1996inside`).
+  using tagged single-level-store pointers (`houdek1981system38`, `berstis1980security`); its
+  evolution into the AS/400 is documented by its chief architect (`soltis1996inside`), and the
+  line continues today as IBM i.
 - **Intel iAPX 432** (1981) — an ambitious object-capability processor whose performance failure
   became a cautionary tale about putting too much protection machinery in hardware
   (`intel1981iapx`, `organick1983programmer`); the definitive post-mortem measured it 4–10× slower

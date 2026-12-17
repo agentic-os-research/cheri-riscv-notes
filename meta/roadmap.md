@@ -18,7 +18,7 @@ _Phase state reconciled **2026-10-20**._
 | 11 | Metadata and citation-quality consolidation | Resolve DOI, venue, pagination, primary-source URL, annotation, and cross-index consistency issues | **Open** |
 
 ## Current scope
-- The checked-in corpus comprises **18** wiki Markdown pages, **318** BibTeX entries in
+- The checked-in corpus comprises **18** wiki Markdown pages, **316** BibTeX entries in
   `references/references.bib` as the complete canonical reference inventory, **6** curated
   annotated reference-view Markdown files, and **7** SoK Markdown files. The six views are not
   guaranteed to be one-to-one synchronized with the BibTeX inventory.

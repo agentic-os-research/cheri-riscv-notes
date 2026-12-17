@@ -51,9 +51,10 @@ _See [13 · Design Space](13-Design-Space.md) and [14 · Assurance Lineage](14-A
 - **TCB (Trusted Computing Base)** — the set of components that must be correct for security;
   CHERI aims to shrink it via hardware enforcement.
 - **MAC / DAC** — Mandatory (system-imposed labels, e.g. BLP) vs. Discretionary (owner-delegated,
-  the capability tradition) Access Control (`bell1976unified`, `lampson1971protection`).
+  through ACLs or capabilities) Access Control (`bell1976unified`, `lampson1971protection`).
 - **Type enforcement (TE / DTE)** — MAC by domain/object *types* and an interaction matrix; the
-  SELinux ancestor and a third axis distinct from capabilities and ACLs (`boebert1985integrity`).
+  SELinux ancestor and, with lattice MAC, the mandatory-policy paradigm distinct from capabilities
+  and ACLs (`boebert1985integrity`).
 - **RBAC / ABAC** — Role- / Attribute-Based Access Control; organisational policy layers above
   enforcement (`ferraiolo1992role`, `nist2014sp800162`).
 - **Safety problem** — deciding whether a right can ever leak; undecidable in general (HRU)

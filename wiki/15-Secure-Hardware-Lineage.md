@@ -90,8 +90,8 @@ objection evaporates.
 The overlooked success story. The **IBM System/38** (1978) implemented **capability-based addressing**
 over a **single-level store**, with a **hardware tag bit** on every word marking (and protecting)
 capabilities so software could not forge them (`houdek1981system38`, `berstis1980security`). It became
-the **AS/400** (1988) and survives today as **IBM i** — a capability/tagged machine in continuous
-commercial use for **40+ years** (`soltis1996inside`).
+the **AS/400** (1988), a lineage its chief architect documents (`soltis1996inside`), and the line
+continues today as **IBM i**.
 
 **Why did it flourish where others failed?** The decisive move was **abstraction**: capabilities were
 hidden beneath a high-level **Machine Interface (MI/TIMI)**, so applications never saw raw pointers.
@@ -102,7 +102,7 @@ migration path is invisible to most software — a lesson CHERI pursues via C/C+
 capabilities and a hybrid ABI (→ [04](04-Software-Stack.md)) rather than a new programming model.
 
 This complements the *research* capability machines already covered — Dennis–Van Horn
-(`dennis1966programming`), Plessey System 250 (`neumann1972plessey`), the Cambridge CAP
+(`dennis1966programming`), Plessey System 250, the Cambridge CAP
 (`wilkes1979cambridge`), Fabry's capability addressing (`fabry1974capability`), Hydra
 (`wulf1974hydra`), Gnosis/KeyKOS (`gnosis1980seminar`), all surveyed by Levy (`levy1984capability`,
 → [01](01-Capability-Foundations.md)).
@@ -146,9 +146,10 @@ engineering that **never became a product**. Both sit beside the government secu
 
 **Why they didn't flourish:** the market never priced **A1/formal assurance**, and the Orange-Book
 evaluation economy collapsed in the 1990s (→ [14 §7](14-Assurance-Lineage.md)). **CHERI lesson:**
-justify the hardware by a benefit the market *does* pay for — memory-safety against the ~70% of
-critical CVEs that are memory-safety bugs (→ [06](06-Security-Evaluation.md)) — not by an assurance
-label few will buy.
+justify the hardware by a benefit the market *does* pay for — memory safety — not by an assurance
+label few will buy. MSRC's retrospective estimate that CHERI could have made security updates
+unnecessary for ~31% of the vulnerabilities reported to it in 2019 (`joly2020cheri_security`, →
+[06](06-Security-Evaluation.md)) indicates the potential size of that benefit.
 
 ## 7. Synthesis: five reasons secure hardware didn't flourish — and CHERI's answer
 
@@ -157,11 +158,11 @@ read as a **point-by-point response** to a well-documented list of causes.
 
 | # | Why prior secure hardware failed | Evidence | How CHERI is engineered against it |
 | --- | --- | --- | --- |
-| 1 | **Performance overhead** — protection on every access with no fast path | iAPX 432 4–10× slower (`colwell1988performance`) | Compressed 128-bit capabilities, measured silicon (Morello); low single-digit overheads (→ [07](07-Hardware-Implementations.md)) |
+| 1 | **Performance overhead** — protection on every access with no fast path | iAPX 432 4–10× slower (`colwell1988performance`) | Compressed 128-bit capabilities, measured silicon (Morello); workload-dependent overhead: negligible to ~165% for purecap versus hybrid code on SPEC CPU2017 (`sun2025sweet_sour`), 20–60% in database workloads (`meignanmasson2026database`); on SPEC workloads both Morello studies judge much of the cost reducible by microarchitectural improvements (`sun2025sweet_sour`, `watson2023morello_perf`) (→ [07](07-Hardware-Implementations.md)) |
 | 2 | **Implementation immaturity bundled with the model** — can't tell idea from realisation | 432 post-mortems (`colwell1985instruction`, `colwell1988performance`) | Simple RISC base + separable capability extension; mechanism decoupled from policy |
 | 3 | **Ecosystem lock-in & the flat C pointer model** — flag-day migration, binary incompatibility | Burroughs niche (`barton1961new`); Multics → UNIX (`saltzer1974protection`) | C/C++ language-level capabilities, hybrid ABI, minimal source change (`watson2021desktop`, → [04](04-Software-Stack.md)) |
 | 4 | **Tag/complexity cost objection** — tags seen as unaffordable overhead | Gehringer & Keedy (`gehringer1985tagged`) vs Feustel (`feustel1973tagged`) | Minimal 1-bit integrity tag per capability, not a general type tag; cheap on modern memory (SOAR-style, `ungar1984soar`) |
-| 5 | **Economics of assurance** — market won't pay for A1/formal labels | VAX kernel & PSOS never shipped (`karger1990vmm`, `neumann2003psos`) | Sell memory-safety ROI (≈70% of CVEs), DSbD/industry funding (→ [08](08-Industry-Ecosystem.md)) |
+| 5 | **Economics of assurance** — market won't pay for A1/formal labels | VAX kernel & PSOS never shipped (`karger1990vmm`, `neumann2003psos`) | Sell memory-safety ROI (MSRC's retrospective estimate: ~31% of 2019 reported vulnerabilities mitigated with CheriBSD defaults, `joly2020cheri_security`), DSbD/industry funding (→ [08](08-Industry-Ecosystem.md)) |
 
 And the one **positive** template, from the only capability machine that won: **hide the capability
 under a stable abstraction** so software never has to change (System/38 MI → PowerPC swap,

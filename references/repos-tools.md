@@ -58,6 +58,8 @@ CHERI-RISC-V relevance (0–3). Most CHERI code lives under the
 
 ### Arm Morello / CHERI-Armv8-A
 
-| Project | Org | What it is | R | Cite | Notes |
-| --- | --- | --- | --- | --- | --- |
-| CHERI Clang/LLVM and LLD | CTSRD-CHERI project | GitHub CTSRD-CHERI/llvm-project | 2 | `ctsrd_cheri_llvm` | Shared compiler infrastructure for all CHERI ISAs; morello-llvm builds the Morello toolchain; Compiler Explorer enables Morello vs CHERI-RISC-V codegen comparison. |
+The Morello toolchain is built from the Morello project's own LLVM fork
+(<https://git.morello-project.org/morello/llvm-project>, cheribuild target `morello-llvm`), not
+from the CTSRD-CHERI repository listed under "Toolchain & software" (`ctsrd_llvm`, cheribuild
+target `llvm`). The CHERI Compiler Explorer (<https://cheri-compiler-explorer.cl.cam.ac.uk/>)
+offers both Morello and CHERI-RISC-V compilers for code-generation comparison.

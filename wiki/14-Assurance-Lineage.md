@@ -72,9 +72,10 @@ and application** (`harley2021integrity`). It is a useful reminder that *informa
 integrity CHERI enforces: unforgeable tags guarantee that a capability cannot be corrupted, but say
 nothing about whether the *data* it points to is semantically well-formed.
 
-## 5. Type enforcement — the third access-control axis
+## 5. Type enforcement — mandatory policy beyond the lattice
 
-Parallel to capabilities and ACLs, **type enforcement (TE)** emerged as a distinct paradigm:
+Parallel to capabilities and ACLs, and alongside lattice MAC, **type enforcement (TE)** emerged as a
+distinct, non-hierarchical form of mandatory policy:
 
 - **Boebert & Kain** (8th NCSC, 1985) — *A Practical Alternative to Hierarchical Integrity
   Policies*: assign **domain types** to subjects and **object types** to data, governed by a
@@ -83,9 +84,8 @@ Parallel to capabilities and ACLs, **type enforcement (TE)** emerged as a distin
 - **Secure Ada Target labeler** (9th NCSC, 1986) — a formally verified TE labeler (`young1986labeler`).
 - **LOCK** (11th NCSC, 1988) — the first production-grade TE security kernel with a coprocessor
   separation architecture (`boebert1988lock`, `boebert1988construct`).
-- **DTE for UNIX** (18th NISSC, 1995) — TE on commercial UNIX, the bridge to NSA's Flask and
-  **SELinux** (`badger1995dte`; note: 18th NISSC has no digital archive, see
-  [status.md](../meta/status.md)).
+- **DTE for UNIX** (IEEE S&P, 1995) — TE on commercial UNIX, the bridge to NSA's Flask and
+  **SELinux** (`badger1995dte`).
 
 TE is **orthogonal** to CHERI: SELinux-style TE enforces *intentional-access policy* ("which process
 type may act on which object type"), while CHERI enforces *spatial authority* ("what memory this
@@ -123,9 +123,10 @@ see [15 · Secure Hardware Architectures](15-Secure-Hardware-Lineage.md).
 - **Common Criteria / ISO-IEC 15408** (1999) — the international successor, with Evaluation
   Assurance Levels EAL1–EAL7; EAL6–7 require semi-formal/formal design (`iso1999cc`).
 
-This is the assurance lineage CHERI's evaluation work inhabits: CheriBSD/Morello assessed against
-Common Criteria, and CHERI's own formal proofs (`bauereiss2022verified`, `nienhuis2020formal`,
-→ [05](05-Formal-Methods.md)) are the modern continuation of the A1 "verified design" ideal.
+This is the assurance lineage CHERI's evaluation work inhabits. No public Common Criteria
+evaluation of CheriBSD or Morello is known to this corpus; instead, CHERI's own formal proofs
+(`bauereiss2022verified`, `nienhuis2020formal`, → [05](05-Formal-Methods.md)) are the modern
+continuation of the A1 "verified design" ideal.
 
 ## 8. Role- and attribute-based access control
 
@@ -150,23 +151,26 @@ microarchitectural side channels (→ [06 §6](06-Security-Evaluation.md),
 
 The **National Computer Security Conference** (1979–1994) and its renamed successor the **National
 Information Systems Security Conference (NISSC, 1995–2000)** were the primary venue of the US
-government security community; their proceedings — an underused primary source — are archived at
-NIST CSRC (`ncsc_conference_venue`). **DOCKMASTER**, the NCSC's Honeywell Multics system
+government security community; their proceedings — an underused primary source — are largely
+archived at NIST CSRC (`ncsc_conference_venue`); for the 18th conference (1995), NIST's
+[current record](https://csrc.nist.gov/pubs/conference/1995/10/10/proceedings-of-the-18th-nissc-1995/final)
+has Volume 1 and lists Volume 2 as not available. **DOCKMASTER**, the NCSC's Honeywell Multics system
 (1984–1998), was the *physical infrastructure* of that community: it distributed the Rainbow Series,
 ran the Evaluated Products List, and hosted the RISKS/CERT forums (`nsa_dockmaster`). The digitized
 **"Early Computer Security Papers (1970–1985)"** CD-ROM from the 21st NISSC collects many of the
 foundational scans (`early_cs_papers_cd`).
 
-## 11. Synthesis: three orthogonal paradigms + where CHERI fits
+## 11. Synthesis: three paradigms + where CHERI fits
 
-The historical record establishes **three non-substitutable access-control paradigms**, plus the
-assurance framework that governs all of them:
+The historical record establishes **three complementary access-control paradigms**, a
+policy-administration layer above them, and the assurance framework that governs all of them:
 
 | Paradigm | Question it answers | Canonical source | CHERI relation |
 | --- | --- | --- | --- |
 | **Capabilities** | what objects may this reference touch? | Dennis-Van Horn; Gnosis/KeyKOS | **CHERI is the hardware substrate** |
-| **Type enforcement / MAC** | which subject types may act on which object types? | Boebert-Kain; SELinux | orthogonal; composes with CHERI |
-| **RBAC / ABAC** | which roles/attributes grant which permissions? | Ferraiolo-Kuhn; NIST | organisational layer above CHERI |
+| **ACLs (discretionary)** | which subjects does this object's list admit? | Lampson access matrix; Multics | dual view of the same matrix; complements CHERI at the OS level |
+| **Mandatory policy (lattice MAC / type enforcement)** | which labels or types may act on which? | Bell-LaPadula; Biba; Boebert-Kain; SELinux | orthogonal; composes with CHERI |
+| *(policy administration: RBAC / ABAC)* | which roles/attributes grant which permissions? | Ferraiolo-Kuhn; NIST | organisational layer above all three |
 | *(assurance framework)* | how do we *know* enforcement is correct? | Anderson; TCSEC; Common Criteria | CHERI's formal proofs continue A1 |
 
 CHERI does not replace MAC, RBAC, or the assurance process; it provides a **hardware-enforced,

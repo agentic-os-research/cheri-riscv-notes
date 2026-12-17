@@ -235,7 +235,7 @@ test('Cite tables follow Markdown block structure', (t) => {
       '',
       '| Not a table, a setext heading: | Cite |',
       '---',
-      '| `not_a_key` |',
+      '| `notakey` |',
       '',
       '<div>',
       '| Title | Cite |',
@@ -330,6 +330,142 @@ test('illustrative citekeys are allowed only in CONTRIBUTING.md', (t) => {
   const validation = validate(env, root);
   assert.equal(validation.status, 1);
   assert.match(validation.stderr, /wiki\/02-Example\.md:3:6: citation: citation-like token "woodruff2014capability"/);
+});
+
+test('yearless keys with an underscore are recognised as citations', (t) => {
+  for (const token of ['riscv_cheri_spec', 'cheri_v9', 'a_b', 'watson2015cheri', 'watson2020cheri_cc_guide']) {
+    assert.equal(isCitationToken(token), true, token);
+  }
+  for (const token of ['cheribuild', 'main', 'trailing_', 'double__underscore', 'Upper_case', 'x86-64', '_leading']) {
+    assert.equal(isCitationToken(token), false, token);
+  }
+  const { env, root } = setup(t, {
+    'wiki/02-Example.md': '# Example\n\nSee `fixture_corpus_typo`; `intptr_t` is a C type.\n',
+    'wiki/04-Software-Stack.md': '# 04 · Software\n\nAn `intptr_t` is ordinary code here, and `cheribuild` is a tool.\n',
+  });
+  const validation = validate(env, root);
+  assert.equal(validation.status, 1);
+  assert.deepEqual(validation.stderr.trim().split('\n').slice(1), [
+    'wiki/02-Example.md:3:6: citation: citation-like token "fixture_corpus_typo" is not in references/references.bib',
+    'wiki/02-Example.md:3:29: citation: citation-like token "intptr_t" is not in references/references.bib',
+  ]);
+});
+
+test('ids aliases resolve; bibliography keys, aliases and DOIs are checked', (t) => {
+  const bib = [
+    '@misc{fixture2026corpus,',
+    '  title = {Fixture corpus},',
+    '  ids   = {fixture_old_name},',
+    '  doi   = {10.5555/fixture},',
+    '  year  = {2026}',
+    '}',
+    '@misc{fixture2026copy,',
+    '  title = {Fixture copy},',
+    '  ids   = {fixture_old_name, fixture2026corpus},',
+    '  doi   = {https://doi.org/10.5555/FIXTURE},',
+    '  year  = {2026}',
+    '}',
+    '@misc{fixtureshapeless,',
+    '  title = {Neither dated nor joined by an underscore},',
+    '  DOI   = {10.5555/{braced}},',
+    '  ids   = {},',
+    '}',
+    '@comment{fixture2026note,',
+    '  doi   = {10.5555/fixture}',
+    '}',
+    '',
+  ].join('\n');
+  const { env, root } = setup(t, {
+    'references/references.bib': bib,
+    'wiki/02-Example.md': '# Example\n\nThe old key `fixture_old_name` still resolves.\n',
+  });
+  const validation = validate(env, root);
+  assert.equal(validation.status, 1);
+  const shapeless =
+    'must use lowercase letters, digits and underscores, and contain a 19xx or 20xx year or an underscore between letters or digits, so that citations of it can be recognised';
+  assert.deepEqual(validation.stderr.trim().split('\n').slice(1), [
+    'references/references.bib:9:12: bibliography: ids alias "fixture_old_name" of "fixture2026copy" repeats an existing citekey or alias',
+    'references/references.bib:9:30: bibliography: ids alias "fixture2026corpus" of "fixture2026copy" repeats an existing citekey or alias',
+    'references/references.bib:10:12: bibliography: DOI "10.5555/fixture" of "fixture2026copy" is also the DOI of "fixture2026corpus"; merge duplicate entries and list the dropped key in an ids field',
+    `references/references.bib:13:7: bibliography: citekey "fixtureshapeless" ${shapeless}`,
+    'references/references.bib:15:3: bibliography: doi field of "fixtureshapeless" must be one {...} or "..." value on one line, without nested braces or #',
+    'references/references.bib:16:12: bibliography: ids field of "fixtureshapeless" lists no keys',
+  ]);
+});
+
+test('bibliography fields are read from the record structure, not from lines', (t) => {
+  const bib = [
+    '% A comment line between records is ignored.',
+    '@misc{fixture2026corpus,',
+    '  title = {Fixture corpus},',
+    '  note  = {A note whose second line looks like a field,',
+    '  ids = {fixture_from_note}},',
+    '  year  = {2026}',
+    '}',
+    '@misc{fixture2026inline, title = {Inline}, doi = {10.5555/inline}, year = {2026}}',
+    '@misc{fixture2026other, title = {Other}, doi = {DOI: 10.5555/INLINE}, year = {2026}}',
+    '@comment{',
+    '@misc{fixture_in_comment, title = {Ignored}}',
+    '}',
+    '@misc{misc,',
+    '  title = {Key that repeats the type},',
+    '}',
+    '@misc{fixture2026quoted,',
+    '  doi = "10.5555/{nested}",',
+    '  ids = "fixture_quoted" # "suffix",',
+    '}',
+    '@misc{fixture2026broken,',
+    '  title = {Missing comma}',
+    '  year  = {2026}',
+    '}',
+    '@misc{fixture2026after, title = {Parsed after the broken record}}',
+    '@preamble("a ) b @misc{fixture_in_preamble, title = {P}} c")',
+    '@string(fixturemacro = "x ) @misc{fixture_in_string, title = {S}}")',
+    '@misc{fixture2026fragment, doi = {https://doi.org/10.5555/test#landing}}',
+    '@comment((aside) @misc{fixture_in_parenthesized_comment, title = {C}})',
+    '@comment({(} ) @misc{fixture_in_mixed_comment, title = {M}} )',
+    '% @misc{fixture_commented_out, title = {Ignored}}',
+    '@misc{fixture2026percent, % a comment after the key',
+    '  title = {50% of a title}, % a comment with a } after a field',
+    '  year  = {2026}',
+    '}',
+    '@misc{fixture2026tight% a comment right after the key',
+    '  , title = {Tight}}',
+    '',
+  ].join('\n');
+  const { env, root } = setup(t, {
+    'references/references.bib': bib,
+    'wiki/02-Example.md':
+      '# Example\n\nCites `fixture_from_note`, `fixture_in_comment`, `fixture2026after`, `fixture2026percent` and `fixture2026tight`.\n\nAlso `fixture_in_preamble` and `fixture_in_string`.\n\nAnd `fixture_in_parenthesized_comment`, `fixture_in_mixed_comment`, `fixture_commented_out`.\n',
+  });
+  const validation = validate(env, root);
+  assert.equal(validation.status, 1);
+  const unsupported = 'must be one {...} or "..." value on one line, without nested braces or #';
+  assert.deepEqual(validation.stderr.trim().split('\n').slice(1), [
+    'references/references.bib:9:49: bibliography: DOI "10.5555/inline" of "fixture2026other" is also the DOI of "fixture2026inline"; merge duplicate entries and list the dropped key in an ids field',
+    'references/references.bib:13:7: bibliography: citekey "misc" must use lowercase letters, digits and underscores, and contain a 19xx or 20xx year or an underscore between letters or digits, so that citations of it can be recognised',
+    `references/references.bib:17:3: bibliography: doi field of "fixture2026quoted" ${unsupported}`,
+    `references/references.bib:18:3: bibliography: ids field of "fixture2026quoted" ${unsupported}`,
+    'references/references.bib:22:3: bibliography: expected a comma or the end of "fixture2026broken" after "title"',
+    `references/references.bib:27:28: bibliography: doi field of "fixture2026fragment" ${unsupported}`,
+    'wiki/02-Example.md:3:8: citation: citation-like token "fixture_from_note" is not in references/references.bib',
+    'wiki/02-Example.md:3:29: citation: citation-like token "fixture_in_comment" is not in references/references.bib',
+    'wiki/02-Example.md:5:7: citation: citation-like token "fixture_in_preamble" is not in references/references.bib',
+    'wiki/02-Example.md:5:33: citation: citation-like token "fixture_in_string" is not in references/references.bib',
+    'wiki/02-Example.md:7:6: citation: citation-like token "fixture_in_parenthesized_comment" is not in references/references.bib',
+    'wiki/02-Example.md:7:42: citation: citation-like token "fixture_in_mixed_comment" is not in references/references.bib',
+    'wiki/02-Example.md:7:70: citation: citation-like token "fixture_commented_out" is not in references/references.bib',
+  ]);
+});
+
+test('bibliography diagnostics stay bounded on hostile input', (t) => {
+  const key = `k${'x'.repeat(50000)}`;
+  const bib = `@misc{${key},\n${'  doi = {{x}},\n'.repeat(2000)}}\n`;
+  const { env, root } = setup(t, { 'references/references.bib': bib });
+  const validation = validate(env, root);
+  assert.equal(validation.status, 1);
+  assert.ok(validation.stderr.length < 50000, `${validation.stderr.length} bytes of diagnostics`);
+  assert.match(validation.stderr, /\n[^\n]*: bibliography: 1901 further bibliography errors not shown\n/);
 });
 
 test('wiki links must use a form the generated wiki supports', (t) => {

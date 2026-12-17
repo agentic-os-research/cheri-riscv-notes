@@ -7,7 +7,7 @@ CHERI-RISC-V-Centered Systematization.*
 deterministic answer to the memory-safety crisis. This SoK systematizes the CHERI corpus with a
 **CHERI-RISC-V** (open-instantiation) lens, situates it in (a) the **protection-mechanism design
 space** (memory tagging, cryptographic pointers, disjoint metadata, SFI, CFI, TEEs) and (b) the
-**access-control assurance lineage** (capabilities vs. ACLs/MAC vs. type enforcement), and derives a
+**access-control assurance lineage** (capabilities vs. ACLs vs. mandatory policy), and derives a
 prioritized research agenda — backed by a **versioned, human-curated**
 reference corpus and a proposed monitoring design.
 
@@ -42,9 +42,9 @@ Cross-refs: [research-questions.md](research-questions.md) · [taxonomy.md](taxo
    current manual curation vs. proposed automation; inclusion criteria; **threats to validity** (venue bias,
    vendor sources, unverified docs — [gap-analysis](gap-analysis.md) D-gaps).
 3. **Background: the assurance lineage.** Reference monitor (`anderson1972planning`); the **three
-   orthogonal paradigms** — capabilities (`dennis1966programming`), ACLs/MAC
-   (`bell1976unified`, `biba1977integrity`), type enforcement (`boebert1985integrity`,
-   `badger1995dte`); why capabilities faded and returned. → [wiki 01](../wiki/01-Capability-Foundations.md),
+   paradigms** — capabilities (`dennis1966programming`), ACLs (`lampson1971protection`), and
+   mandatory policy: lattice MAC (`bell1976unified`, `biba1977integrity`) and type enforcement
+   (`boebert1985integrity`, `badger1995dte`); RBAC/ABAC as policy administration; why capabilities faded and returned. → [wiki 01](../wiki/01-Capability-Foundations.md),
    [wiki 14](../wiki/14-Assurance-Lineage.md).
 4. **The CHERI model (RQ1).** Provenance, monotonicity, guarded manipulation
    (`woodruff2014cheri`, `watson2015cheri`); ISA evolution to v9 (`watson2023isav9`);

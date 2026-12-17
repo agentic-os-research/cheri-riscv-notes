@@ -3,8 +3,9 @@
 
 > **Status: working draft (Phase 9 scaffold; not submission-ready).** Prose is synthesized
 > from the project corpus and wiki pages 00–15. The checked-in
-> [`references.bib`](../references/references.bib) contains 318 BibTeX entries at commit
-> `87e6266` (2026-12-16); inline `citekeys` resolve there. The comparative structure is
+> [`references.bib`](../references/references.bib) contained 318 BibTeX entries at commit
+> `87e6266` (2026-12-16) and holds 316 since Phase 11 merged two duplicate pairs; inline
+> `citekeys` resolve there. The comparative structure is
 > drafted, but source/metadata verification, systematic coverage, and submission-specific
 > figures remain open (see [outline.md](outline.md), [venues.md](venues.md), and
 > [`meta/status.md`](../meta/status.md)).
@@ -23,8 +24,9 @@ First, we situate CHERI in the **protection-mechanism design space** — compari
 memory tagging (ARM MTE, SPARC ADI), cryptographic pointers (Arm PAC, Intel C3), disjoint-metadata
 bounds checking (Intel MPX, SoftBound), software fault isolation, and control-flow integrity — and
 argue that CHERI's defining property is *deterministic, monotone, per-access* enforcement. Second,
-we ground CHERI in the **access-control assurance lineage**, showing that capabilities, ACLs/MAC,
-and **type enforcement** are three *orthogonal* paradigms whose composition is largely unexplored.
+we ground CHERI in the **access-control assurance lineage**, distinguishing three complementary
+paradigms — capabilities, ACLs, and **mandatory policy** (lattice MAC and type enforcement) — and
+showing that composing CHERI's capabilities with mandatory policy is largely unexplored.
 We derive a prioritized research agenda from a **versioned, human-curated** bibliography and
 describe, but do not claim to operate, a human-gated monitoring design.
 
@@ -58,14 +60,14 @@ overviews (`watson2019introcheri`, `watson2024cheri_scale`) and from the pre-CHE
 
 ## 2. Methodology
 
-**Corpus.** The checked-in [`references.bib`](../references/references.bib) contains 318 BibTeX
-entries (at commit `87e6266`, 2026-12-16; a few describe the same work, see
-[`meta/status.md`](../meta/status.md)) spanning primary architecture papers, formal-methods
+**Corpus.** The checked-in [`references.bib`](../references/references.bib) holds 316 BibTeX
+entries (318 at commit `87e6266`, 2026-12-16, before Phase 11 merged two pairs that described the
+same work; see [`meta/status.md`](../meta/status.md)) spanning primary architecture papers, formal-methods
 work, software/systems evaluations, hardware measurements, historical government/standards
 technical reports, and the comparative design space. The [taxonomy](taxonomy.md) (Axes A–G)
 organizes the analysis; the
-[related-work matrix](related-work-matrix.md) classifies a representative selection, not all
-318 entries. The six curated reference views score their selected entries 0–3 for
+[related-work matrix](related-work-matrix.md) classifies a representative selection, not every
+entry. The six curated reference views score their selected entries 0–3 for
 CHERI-RISC-V relevance; the canonical BibTeX file itself does not encode those scores or
 per-item taxonomy tuples. Together they provide a versioned corpus snapshot, not a
 reproducible systematic-search log.
@@ -93,8 +95,8 @@ authoritative technical reports; vendor and non-peer-reviewed material also appe
 corpus and requires claim-by-claim provenance review before submission. Known biases:
 (i) **venue bias** toward systems-security conferences;
 (ii) **vendor-source** optimism on performance/adoption; (iii) **document-availability** gaps —
-unretrieved or unverified sources (e.g., the 18th NISSC 1995 proceedings containing the
-DTE-for-UNIX paper `badger1995dte`; an unverified "vMTE" citation) are tracked in the categorized
+unretrieved or unverified sources (e.g., Volume 2 of the 18th NISSC 1995 proceedings; an
+unverified "vMTE" citation) are tracked in the categorized
 living list in [`meta/status.md`](../meta/status.md). We do not fabricate citations; unverified DOIs
 are flagged.
 
@@ -103,22 +105,28 @@ are flagged.
 CHERI is often introduced as a memory-safety mechanism, but it is best understood as the latest turn
 in a fifty-year **access-control** story. Anderson's 1972 study framed the **reference monitor** —
 a mediation mechanism that is *always invoked, tamper-proof, and verifiable* (`anderson1972planning`)
-— the very properties CHERI realizes in silicon. Three **orthogonal paradigms** emerged for deciding
-who may touch what:
+— the very properties CHERI realizes in silicon. Three **distinct, complementary paradigms** emerged
+for deciding who may touch what:
 
 - **Capabilities** (G1): authority is a possessed, unforgeable reference (Dennis–Van Horn,
   `dennis1966programming`; realized in the CAP, Plessey System 250, and later KeyKOS/EROS/seL4). The
   software form is the **object-capability** model (`miller2006robust`), and its most direct systems
   ancestor is **Capsicum** (`watson2010capsicum`) — whose lead author went on to lead CHERI.
-- **ACLs / mandatory access control** (G2/G3): permission lists and system-imposed **lattice**
-  labels — confidentiality (Bell–LaPadula, `bell1976unified`) and integrity (Biba,
-  `biba1977integrity`) — codified by the TCSEC "Orange Book" (`ncsc1985tcsec`). A recent survey of
-  the *information-integrity* strand finds it advancing but still lacking standardization in
+- **ACLs / discretionary access control** (G2): owner-managed permission lists attached to objects —
+  the column view of Lampson's access matrix, whose row view is the capability list
+  (`lampson1971protection`). Capabilities and ACLs are thus dual representations with different
+  delegation, revocation, and ambient-authority properties, not independent axes.
+- **Mandatory policy** (G3/G4): system-imposed rules that users cannot override. **Lattice** labels
+  express confidentiality (Bell–LaPadula, `bell1976unified`) and integrity (Biba,
+  `biba1977integrity`), codified by the TCSEC "Orange Book" (`ncsc1985tcsec`); **type enforcement**
+  expresses policy as a domain×type matrix (Boebert–Kain, `boebert1985integrity`; LOCK;
+  DTE-for-UNIX, `badger1995dte`) and is the direct ancestor of SELinux. A recent survey of the
+  *information-integrity* strand finds it advancing but still lacking standardization in
   terminology and application (`harley2021integrity`), underscoring that CHERI's hardware
   *memory-safety* integrity is an orthogonal, complementary guarantee.
-- **Type enforcement** (G4): mandatory policy by domain×type matrix (Boebert–Kain,
-  `boebert1985integrity`; LOCK; DTE-for-UNIX, `badger1995dte`) — the direct ancestor of SELinux and
-  a *third* axis distinct from both capabilities and ACLs.
+
+**RBAC** and **ABAC** (G5/G6) are policy-*administration* models layered above these mechanisms
+(`ferraiolo2001proposed`, `nist2014sp800162`), not a fourth enforcement paradigm.
 
 Capabilities faded in the 1980s–90s for pragmatic reasons (revocation difficulty, the economics of
 TLB-based virtual memory, and the rise of commodity MMUs), not because the model was unsound. CHERI's
@@ -204,8 +212,11 @@ mechanized verification of the emerging `RVY` standard and end-to-end verified O
 
 **Spatial** safety and referential integrity are deterministic consequences of the model, and
 conditional capabilities (**Mon CHÉRI**, `gulmez2025moncheri`) extend protection to uninitialized
-memory (~3.5% overhead). An independent Microsoft red-team analysis estimated CHERI would
-**deterministically block ≥ 2/3** of a year's memory-safety CVEs (`joly2020cheri_security`).
+memory (~3.5% overhead). An independent Microsoft red-team analysis retrospectively estimated
+that CHERI with CheriBSD's defaults would have **deterministically mitigated ~31%** of the
+vulnerabilities reported to MSRC in 2019 (204 of 655 memory-safety cases in its detailed count),
+over 43% with automatic stack/heap initialization, and **≥ 2/3** in a scenario where
+Cornucopia-style temporal safety also stopped 80% of use-after-free bugs (`joly2020cheri_security`).
 **Temporal** safety, however, is *not* automatic: dangling capabilities remain dereferenceable until
 **revoked** or invalidated. CHERIvoke characterized revocation cost (`xia2019cherivoke`);
 **Cornucopia** and **Cornucopia Reloaded** implement heap quarantine and load-barrier sweeping
@@ -268,9 +279,10 @@ Two costs dominate. **Capability width** (twice the address width: 128-bit on RV
 64-bit on RV32) is tamed by **CHERI Concentrate** compression,
 which packs bounds relative to the address using a floating-point-like encoding
 (`woodruff2019concentrate`, `joannou2019high`). **Tag storage** requires a tagged-memory path (a tag
-cache/table). On **Morello**, `sun2025sweet_sour` reports overheads from **~0 to 1.65×** across 20
-real applications and three ABIs, driven mainly by 128-bit capability **memory traffic** and L1/L2
-pressure. On **CHERI-RISC-V**, `rugg2023efficient` characterizes FPGA area/power/performance across
+cache/table). On **Morello**, `sun2025sweet_sour` characterizes 20 real applications across three
+ABIs: on SPEC CPU2017, purecap code costs from **negligible to ~165%** more than hybrid code,
+driven mainly by 128-bit capability **memory traffic** and L1/L2 pressure, and the authors project
+that modest microarchitectural improvements could cut these costs significantly. On **CHERI-RISC-V**, `rugg2023efficient` characterizes FPGA area/power/performance across
 Piccolo, Flute, and superscalar RiscyOO/Toooba; `riedel2025area` reports +33 kGE (+57% core, ~1%
 SoC) for `cheriot-ibex` in FreePDK45; `naylor2025cheri_simt` and `cheng2025adaptive` extend CHERI
 to SIMT GPGPUs (1.6% runtime overhead) and heterogeneous accelerators; and `gao2026efficient`

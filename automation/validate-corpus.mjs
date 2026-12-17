@@ -7,10 +7,12 @@
 //     regular file without following a symbolic link, and contains no such characters;
 //   * local Markdown links resolve to tracked files or directories, and links in wiki/ pages
 //     use a form automation/build-wiki.mjs rewrites (NN-Page.md[#anchor] or ../path);
-//   * citekeys resolve against references/references.bib: every inline-code key in a table
-//     "Cite" column, and every inline-code token shaped like a dated key (watson2015cheri).
-//     Yearless keys cited elsewhere in prose cannot be told apart from ordinary code and
-//     still need manual review.
+//   * citekeys resolve against references/references.bib, whose entry keys and biblatex `ids`
+//     aliases count: every inline-code key in a table "Cite" column, and every inline-code
+//     token shaped like a citekey, either dated (watson2015cheri) or yearless with an
+//     underscore (riscv_cheri_spec), unless NOT_CITEKEYS lists it for that file;
+//   * references.bib parses as BibTeX records; every key and alias has one of those shapes
+//     (KEY_SHAPE_EXCEPTIONS aside) and is unique, and no two entries share a DOI.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,10 +39,23 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIB_PATH = 'references/references.bib';
-// Illustrative keys that are deliberately absent from the bibliography, and where they may appear.
-const CITATION_EXAMPLES = new Map([
-  ['woodruff2014capability', 'CONTRIBUTING.md'],
+// Inline-code tokens shaped like citekeys that are deliberately not in the bibliography
+// (illustrative keys and ordinary code), and the files where each may appear.
+const NOT_CITEKEYS = new Map([
+  ['added_at', ['automation/schema.md']],
+  ['cheriot_sim', ['references/repos-tools.md']],
+  ['intptr_t', ['CONTRIBUTING.md', 'wiki/04-Software-Stack.md']],
+  ['riscv_relevance', ['automation/schema.md']],
+  ['woodruff2014capability', ['CONTRIBUTING.md']],
 ]);
+// Keys that predate the key-shape rule. They are kept stable, but citations of them are
+// checked only in "Cite" columns.
+const KEY_SHAPE_EXCEPTIONS = new Set(['cheriotisa']);
+// BibTeX entry types, field names and macro names; citekeys; numbers.
+const BIB_NAME = /[A-Za-z][A-Za-z0-9_:.+/-]*/y;
+const BIB_KEY = /[^,\s{}()%]+/y;
+const BIB_NUMBER = /[0-9]+/y;
+const MAX_BIB_ERRORS = 100;
 const REGULAR_MODES = new Set(['100644', '100755']);
 const OPEN_FLAGS =
   fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0);
@@ -179,35 +194,319 @@ function readTrackedFile(file) {
   }
 }
 
-function parseBibKeys(text) {
-  const keys = new Set();
-  const starts = lineStarts(text);
-  const entry =
-    /@([A-Za-z][A-Za-z0-9_-]*)\s*[{(]\s*([^,\s{}()]+)\s*,/g;
+// A JSON-quoted identifier for a message, shortened so that diagnostics stay proportional to
+// the input however long a key or value is.
+function shown(value) {
+  return JSON.stringify(value.length > 80 ? `${value.slice(0, 77)}...` : value);
+}
 
-  for (const match of text.matchAll(entry)) {
-    const type = match[1].toLowerCase();
-    if (type === 'comment' || type === 'preamble' || type === 'string') continue;
+function isBibSpace(code) {
+  return code === 32 || (code >= 9 && code <= 13);
+}
 
-    const key = match[2];
-    const keyIndex = match.index + match[0].indexOf(key);
-    const position = positionAt(starts, keyIndex);
-    if (keys.has(key)) {
-      addError(
-        BIB_PATH,
-        position.line,
-        position.column,
-        'bibliography',
-        `duplicate citekey ${JSON.stringify(key)}`,
-      );
+// Reads BibTeX records, @type{key, name = value, ...} or @type(...), where a value is {...} or
+// "..." with balanced braces, a number, or a macro name, and pieces may be joined by #. As in
+// btparse, which biber uses, text between records is ignored, a % outside values comments out
+// the rest of its line, and a @comment body ends at its matching delimiter, counting only that
+// delimiter type; @string and @preamble bodies are parsed as values. Returns each record's key and its doi
+// and ids fields; anything that cannot be parsed is reported, never skipped silently.
+function readBibRecords(text, report) {
+  const records = [];
+  let index = 0;
+
+  // Moves past white space and % comments between tokens.
+  const skipSpace = () => {
+    while (index < text.length) {
+      const code = text.charCodeAt(index);
+      if (code === 37) {
+        const end = text.indexOf('\n', index);
+        index = end === -1 ? text.length : end + 1;
+      } else if (isBibSpace(code)) {
+        index += 1;
+      } else {
+        break;
+      }
     }
+  };
+  const take = (pattern) => {
+    pattern.lastIndex = index;
+    const found = pattern.exec(text);
+    if (found === null) return null;
+    index += found[0].length;
+    return found[0];
+  };
+  // Moves past one value piece; false, without moving, if there is no complete piece.
+  const piece = () => {
+    const first = text.charCodeAt(index);
+    if (first !== 123 && first !== 34) return take(BIB_NUMBER) !== null || take(BIB_NAME) !== null;
+    let depth = 0;
+    for (let i = index; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (code === 123) {
+        depth += 1;
+      } else if (code === 125) {
+        depth -= 1;
+        if (depth < 0) return false;
+        if (depth === 0 && first === 123) {
+          index = i + 1;
+          return true;
+        }
+      } else if (code === 34 && first === 34 && depth === 0 && i > index) {
+        index = i + 1;
+        return true;
+      }
+    }
+    return false;
+  };
+  // Moves past a value, pieces joined by #, and returns their [start, end) offsets; null, after
+  // reporting the piece, if a piece cannot be parsed.
+  const value = (what) => {
+    const pieces = [];
+    for (;;) {
+      const pieceIndex = index;
+      if (!piece()) {
+        report(pieceIndex, `${what} must be {...}, "...", a number or a macro name, with balanced braces`);
+        return null;
+      }
+      pieces.push([pieceIndex, index]);
+      skipSpace();
+      if (text.charCodeAt(index) !== 35) return pieces;
+      index += 1;
+      skipSpace();
+    }
+  };
+  // Moves past a @comment body: braces balance in {...}, and parentheses alone in (...).
+  const skipComment = (open, close) => {
+    let depth = 0;
+    for (let i = index; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (code === open) {
+        depth += 1;
+      } else if (code === close) {
+        if (depth === 0) {
+          index = i + 1;
+          return true;
+        }
+        depth -= 1;
+      }
+    }
+    index = text.length;
+    return false;
+  };
+  // The next @ between records, skipping % comments; -1 if there is none.
+  const nextRecord = () => {
+    for (let i = index; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (code === 64) return i;
+      if (code === 37) {
+        const end = text.indexOf('\n', i);
+        if (end === -1) return -1;
+        i = end;
+      }
+    }
+    return -1;
+  };
+  // Moves past the delimiter that closes the current record, outside braces, outside nested
+  // parentheses when ( ) delimit the record, and, where quotes delimit values, outside "..."
+  // too; false if it is never closed.
+  const skipRecord = (close, quotes) => {
+    let depth = 0;
+    let parentheses = 0;
+    let quoted = false;
+    for (let i = index; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (depth === 0 && !quoted && close === 41 && code === 40) {
+        parentheses += 1;
+      } else if (code === close && depth === 0 && !quoted) {
+        if (parentheses === 0) {
+          index = i + 1;
+          return true;
+        }
+        parentheses -= 1;
+      } else if (code === 123) {
+        depth += 1;
+      } else if (code === 125 && depth > 0) {
+        depth -= 1;
+      } else if (code === 34 && quotes && depth === 0) {
+        quoted = !quoted;
+      } else if (code === 37 && depth === 0 && !quoted) {
+        const end = text.indexOf('\n', i);
+        if (end === -1) break;
+        i = end;
+      }
+    }
+    index = text.length;
+    return false;
+  };
+
+  while (index < text.length) {
+    const at = nextRecord();
+    if (at === -1) break;
+    index = at + 1;
+    skipSpace();
+    const type = take(BIB_NAME);
+    skipSpace();
+    const open = text.charCodeAt(index);
+    if (type === null || (open !== 123 && open !== 40)) {
+      report(at, 'BibTeX reads every @ outside a record as the start of one; write @type{key, ...} or remove the @');
+      continue;
+    }
+    const close = open === 123 ? 125 : 41;
+    index += 1;
+    const kind = type.toLowerCase();
+    if (kind === 'comment') {
+      if (!skipComment(open, close)) report(at, '@comment record is not closed');
+      continue;
+    }
+    if (kind === 'preamble' || kind === 'string') {
+      skipSpace();
+      let ok = true;
+      if (kind === 'string') {
+        const nameIndex = index;
+        ok = take(BIB_NAME) !== null;
+        skipSpace();
+        if (ok && text.charCodeAt(index) === 61) {
+          index += 1;
+          skipSpace();
+        } else {
+          report(nameIndex, '@string must define name = value');
+          ok = false;
+        }
+      }
+      if (ok) ok = value(`the @${kind} value`) !== null;
+      if (ok && text.charCodeAt(index) !== close) {
+        report(index, `expected the end of the @${kind} record`);
+        ok = false;
+      }
+      if (ok) index += 1;
+      else if (!skipRecord(close, true)) report(at, `@${kind} record is not closed`);
+      continue;
+    }
+
+    skipSpace();
+    const keyIndex = index;
+    const key = take(BIB_KEY);
+    skipSpace();
+    let ok = key !== null && (text.charCodeAt(index) === 44 || text.charCodeAt(index) === close);
+    if (!ok) report(keyIndex, 'a record must start with its citekey and a comma');
+    const record = { key, keyIndex, fields: [] };
+    if (ok) records.push(record);
+
+    while (ok && text.charCodeAt(index) !== close) {
+      index += 1;
+      skipSpace();
+      if (text.charCodeAt(index) === close) break;
+      const nameIndex = index;
+      const name = take(BIB_NAME);
+      skipSpace();
+      if (name === null || text.charCodeAt(index) !== 61) {
+        report(nameIndex, `expected name = value in ${shown(key)}`);
+        ok = false;
+        break;
+      }
+      index += 1;
+      skipSpace();
+      const pieces = value(`value of ${shown(name)} in ${shown(key)}`);
+      if (pieces === null) {
+        ok = false;
+        break;
+      }
+      const lower = name.toLowerCase();
+      if (lower === 'doi' || lower === 'ids') record.fields.push({ name: lower, nameIndex, pieces });
+      if (text.charCodeAt(index) !== 44 && text.charCodeAt(index) !== close) {
+        report(index, `expected a comma or the end of ${shown(key)} after ${shown(name)}`);
+        ok = false;
+      }
+    }
+
+    if (ok) index += 1;
+    else if (!skipRecord(close, true)) report(at, `record ${key === null ? '' : `${shown(key)} `}is not closed`);
+  }
+  return records;
+}
+
+// Entry keys and `ids` aliases of the bibliography. Also checks key and alias shapes, that no
+// two entries share a DOI, and that each doi and ids value is one {...} or "..." on one line.
+function parseBib(text) {
+  const starts = lineStarts(text);
+  let reported = 0;
+  const report = (index, message) => {
+    reported += 1;
+    if (reported > MAX_BIB_ERRORS) return;
+    const position = positionAt(starts, index);
+    addError(BIB_PATH, position.line, position.column, 'bibliography', message);
+  };
+  const shaped = (key, index, label) => {
+    if (isCitationToken(key) || KEY_SHAPE_EXCEPTIONS.has(key)) return;
+    report(
+      index,
+      `${label} ${shown(key)} must use lowercase letters, digits and underscores, and contain a 19xx or 20xx year or an underscore between letters or digits, so that citations of it can be recognised`,
+    );
+  };
+
+  const records = readBibRecords(text, report);
+  const keys = new Set();
+  for (const { key, keyIndex } of records) {
+    if (keys.has(key)) report(keyIndex, `duplicate citekey ${shown(key)}`);
+    shaped(key, keyIndex, 'citekey');
     keys.add(key);
   }
 
-  if (keys.size === 0) {
-    addError(BIB_PATH, 1, 1, 'bibliography', 'no BibTeX citekeys found');
+  let aliases = 0;
+  const dois = new Map();
+  for (const { key, fields } of records) {
+    const seen = new Set();
+    for (const { name, nameIndex, pieces } of fields) {
+      if (seen.has(name)) {
+        report(nameIndex, `duplicate ${name} field in ${shown(key)}`);
+        continue;
+      }
+      seen.add(name);
+      const [start, end] = pieces[0];
+      const delimiter = text.charCodeAt(start);
+      const content = text.slice(start + 1, end - 1);
+      if (pieces.length !== 1 || (delimiter !== 123 && delimiter !== 34) || /[{}#\r\n]/.test(content)) {
+        report(nameIndex, `${name} field of ${shown(key)} must be one {...} or "..." value on one line, without nested braces or #`);
+        continue;
+      }
+      const contentIndex = start + 1;
+
+      if (name === 'doi') {
+        const doi = content.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/i, '').trim().toLowerCase();
+        const index = contentIndex + content.length - content.trimStart().length;
+        if (!doi) {
+          report(index, `doi field of ${shown(key)} is empty`);
+        } else if (dois.has(doi)) {
+          report(index, `DOI ${shown(doi)} of ${shown(key)} is also the DOI of ${shown(dois.get(doi))}; merge duplicate entries and list the dropped key in an ids field`);
+        } else {
+          dois.set(doi, key);
+        }
+        continue;
+      }
+
+      let listed = false;
+      for (const part of content.matchAll(/[^,]+/g)) {
+        const alias = part[0].trim();
+        if (!alias) continue;
+        listed = true;
+        const index = contentIndex + part.index + part[0].length - part[0].trimStart().length;
+        if (keys.has(alias)) {
+          report(index, `ids alias ${shown(alias)} of ${shown(key)} repeats an existing citekey or alias`);
+          continue;
+        }
+        shaped(alias, index, 'ids alias');
+        keys.add(alias);
+        aliases += 1;
+      }
+      if (!listed) report(contentIndex, `ids field of ${shown(key)} lists no keys`);
+    }
   }
-  return keys;
+
+  if (records.length === 0) addError(BIB_PATH, 1, 1, 'bibliography', 'no BibTeX citekeys found');
+  if (reported > MAX_BIB_ERRORS) {
+    addError(BIB_PATH, 1, 1, 'bibliography', `${reported - MAX_BIB_ERRORS} further bibliography errors not shown`);
+  }
+  return { keys, aliases };
 }
 
 // Removes trailing slashes in linear time (a /\/+$/ regex rescans each slash run).
@@ -319,7 +618,7 @@ function validateLink(
 }
 
 function checkCitekey(file, starts, token, tokenIndex, citekeys, label) {
-  if (citekeys.has(token) || CITATION_EXAMPLES.get(token) === file) return;
+  if (citekeys.has(token)) return;
   const position = positionAt(starts, tokenIndex);
   addError(
     file,
@@ -375,12 +674,13 @@ function validateCiteColumns(file, text, visibleText, starts, citekeys) {
 function validateMarkdown(file, text, citekeys, files, directories) {
   const starts = lineStarts(text);
   const withoutFences = maskFencedCode(text);
+  // Cite columns first, so that a missing key in one is reported as a "Cite" key.
+  validateCiteColumns(file, text, withoutFences, starts, citekeys);
   const withoutCode = maskInlineCode(text, withoutFences, (token, tokenIndex) => {
-    if (!isCitationToken(token)) return;
+    if (!isCitationToken(token) || NOT_CITEKEYS.get(token)?.includes(file)) return;
     checkedCitationTokens += 1;
     checkCitekey(file, starts, token, tokenIndex, citekeys, 'citation-like token');
   });
-  validateCiteColumns(file, text, withoutFences, starts, citekeys);
 
   const onLink = (target, targetIndex) =>
     validateLink(file, target, targetIndex, starts, files, directories);
@@ -398,11 +698,12 @@ try {
   if (entries.some((entry) => entry.file.startsWith('wiki/'))) directoryIsReal('wiki');
 
   let citekeys = new Set();
+  let aliases = 0;
   if (!readable.includes(BIB_PATH)) {
     if (!files.has(BIB_PATH)) addError(BIB_PATH, 1, 1, 'bibliography', 'BibTeX master is not tracked');
   } else {
     const bibText = readTrackedFile(BIB_PATH);
-    if (bibText !== null) citekeys = parseBibKeys(bibText);
+    if (bibText !== null) ({ keys: citekeys, aliases } = parseBib(bibText));
   }
 
   for (const file of markdownFiles) {
@@ -429,7 +730,7 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `corpus validation passed: ${markdownFiles.length} Markdown files, ${citekeys.size} citekeys, ${checkedLinks} local links, ${checkedCitationTokens} citation-like tokens, ${checkedCiteKeys} "Cite" keys`,
+      `corpus validation passed: ${markdownFiles.length} Markdown files, ${citekeys.size - aliases} citekeys and ${aliases} ids aliases, ${checkedLinks} local links, ${checkedCitationTokens} citation-like tokens, ${checkedCiteKeys} "Cite" keys`,
     );
   }
 } catch (error) {

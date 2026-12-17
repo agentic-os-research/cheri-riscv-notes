@@ -68,9 +68,11 @@ real codebases (G-PORT).
 **F.** **Spatial** safety and pointer integrity are deterministic and formally supported
 (`nienhuis2020formal`, `bauereiss2022verified`, `zaliva2024formal`), and **Mon CHÉRI** extends
 capabilities to uninitialized memory at ~3.5% overhead (`gulmez2025moncheri`). An independent
-red-team estimated CHERI would deterministically block **≥ 2/3** of a year's Microsoft
-memory-safety CVEs (`joly2020cheri_security`). **Temporal** safety requires **revocation** or
-lifetime metadata: sweeping schemes (`xia2019cherivoke`, `filardo2020cornucopia`,
+Microsoft red-team retrospectively estimated that CHERI with CheriBSD's defaults would have
+deterministically mitigated **~31%** of the vulnerabilities reported to MSRC in 2019 (204 of 655
+memory-safety cases in its detailed count), and **≥ 2/3** in a scenario that adds stack/heap
+initialization and Cornucopia-style temporal safety stopping 80% of use-after-free bugs
+(`joly2020cheri_security`). **Temporal** safety requires **revocation** or lifetime metadata: sweeping schemes (`xia2019cherivoke`, `filardo2020cornucopia`,
 `filardo2024cornucopia`) are now complemented on CHERI-RISC-V by colored capabilities (**PICASSO**
 `gulmez2026picasso`; **FRESCO** `gulmez2026fresco` for stack UAR + heap UAF), poison capabilities
 (**PoisonCap** `wang2026poisoncap`), and inline/reincarnated object IDs (**CHERI-D**
@@ -89,7 +91,8 @@ CHERI-Toooba by speculation contracts (`fuchs2024safe_speculation`, `fuchs2025tr
 
 **F.** The dominant costs are **capability width** (128-bit, halved by **CHERI Concentrate**
 compression, `woodruff2019concentrate`, `joannou2019high`) and **tag storage**. On **Morello**,
-`sun2025sweet_sour` reports **0 to ~1.65×** overhead across 20 real applications, driven mainly by
+`sun2025sweet_sour` characterizes 20 real applications and reports purecap overheads from
+**negligible to ~165%** over hybrid code on SPEC CPU2017, driven mainly by
 128-bit capability **memory traffic** and L1/L2 pressure. On **CHERI-RISC-V**, `rugg2023efficient`
 evaluates FPGA area/power/performance across Piccolo, Flute, and superscalar RiscyOO/Toooba;
 `riedel2025area` shows CHERIoT adds **+33 kGE (+57% core, ~1% SoC)** on Ibex in FreePDK45 versus
@@ -140,7 +143,7 @@ attack surface** when CHERI defaults are wrong (`faily2025cheri_defence`). →
 (1) **temporal safety at scale** — production-grade revocation cost; (2) **speculative/side-channel**
 security of capabilities on real silicon; (3) **comparative evaluation** methodology (CHERI vs
 tagging/PAC/MPX); (4) **composition** of capabilities with orthogonal MAC/type-enforcement
-(G1×G4); (5) **managed languages/GC** on capabilities; (6) **standardization completeness** and a
+(G1×G3/G4); (5) **managed languages/GC** on capabilities; (6) **standardization completeness** and a
 conformance suite; (7) **formal coverage** of CHERI-RISC-V-specific properties.
 
 ---
