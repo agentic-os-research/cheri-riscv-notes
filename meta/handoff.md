@@ -9,9 +9,11 @@
   [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and
   [`../.github/copilot-instructions.md`](../.github/copilot-instructions.md).
 - **Exact next action:** Continue Phase 11 consolidation (below), starting with the 15 discovery
-  references approved on 2026-12-16 (see [`status.md`](status.md)), and review further candidate
-  references proposed by discovery, keeping gate D4 before any reference enters
-  `references/references.bib`. Pushing and publication remain the responsible human's decisions.
+  references approved on 2026-12-16 and the review-identified items under "Metadata / citation
+  quality" in [`status.md`](status.md), and review further candidate references proposed by
+  discovery, keeping gate D4 before any reference enters `references/references.bib`. Prepare
+  any GitHub wiki update only with `automation/prepare-wiki.mjs` (below). Pushing and
+  publication remain the responsible human's decisions.
 
 This briefing is the entry point for maintaining and extending the corpus. Use
 [`status.md`](status.md) for the research backlog and missing-documents list,
@@ -56,27 +58,34 @@ project guardrails.
 
 ## Validation & wiki build runbook
 
-Before committing corpus changes, run the dependency-free local validator (requires Node.js):
+Before committing corpus changes, run the dependency-free checks (require Node.js and Git):
 
 ```sh
 node automation/validate-corpus.mjs
+node --test automation/tests/*.test.mjs
 git diff --check
 ```
 
-To generate a GitHub Wiki-compatible directory from `wiki/`:
+The validator checks local links, `Cite`-column citekeys and dated inline-code citekeys, and
+rejects symbolic links, non-regular files and control characters; yearless keys cited in prose
+still need a manual check (see [`../CONTRIBUTING.md`](../CONTRIBUTING.md)).
+
+To preview a GitHub Wiki-compatible copy of `wiki/`, generate into a new directory (tracked and
+staged pages only):
 
 ```sh
-node automation/build-wiki.mjs ../wiki-build agentic-os-research/cheri-riscv-notes
+node automation/build-wiki.mjs "$(mktemp -d)/wiki" agentic-os-research/cheri-riscv-notes
 ```
 
-To republish the GitHub wiki after `wiki/` changes reach `main`, follow "Maintaining the GitHub
-wiki" in [`../README.md`](../README.md): clone the wiki repository, clear its pages, generate
-into the clone from a tree that matches `main`, commit, and push without force. The push is a
-publication step and remains the responsible human's decision.
+To republish the GitHub wiki after `wiki/` changes reach `main`, run
+`node automation/prepare-wiki.mjs <full main commit>` as described in "Maintaining the GitHub
+wiki" in [`../README.md`](../README.md). It prepares and stages the update in a new temporary
+clone of the wiki and stops; it never commits or pushes. Committing and pushing the staged update
+is a publication step and remains the responsible human's decision.
 
 The GitHub Actions workflow in [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)
-runs syntax checks on `automation/*.mjs`, validates the corpus, and tests the wiki build on
-every push and pull request.
+runs syntax checks on the automation scripts, validates the corpus, runs the automation tests,
+and tests the wiki build on every push and pull request.
 
 ## Guardrails
 

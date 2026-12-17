@@ -1,32 +1,71 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (c) 2026 James Morris and contributors
+// automation/validate-corpus.mjs
+// Dependency-free validator for the tracked files of the checkout that contains this script:
+//   * every Git index entry is a regular file (no symbolic links or submodules) and its path
+//     has no control or bidirectional characters; each Markdown and BibTeX input is read as a
+//     regular file without following a symbolic link, and contains no such characters;
+//   * local Markdown links resolve to tracked files or directories, and links in wiki/ pages
+//     use a form automation/build-wiki.mjs rewrites (NN-Page.md[#anchor] or ../path);
+//   * citekeys resolve against references/references.bib: every inline-code key in a table
+//     "Cite" column, and every inline-code token shaped like a dated key (watson2015cheri).
+//     Yearless keys cited elsewhere in prose cannot be told apart from ordinary code and
+//     still need manual review.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import {
+  MAX_INPUT_BYTES,
+  citeCells,
+  classifyWikiTarget,
+  escapeControl,
+  extractInlineLinks,
+  extractReferenceLinks,
+  firstUnescaped,
+  hasUnsafeCharacters,
+  isCitationToken,
+  isExternalTarget,
+  lineStarts,
+  maskFencedCode,
+  maskInlineCode,
+  positionAt,
+  unescapeMarkdownDestination,
+  unsafeContentIndex,
+} from './markdown.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIB_PATH = 'references/references.bib';
-const CITATION_TOKEN = /^[a-z][a-z0-9_]*(?:19|20)\d{2}[a-z0-9_]*$/;
-const CITATION_ALLOWLIST = new Map([
-  ['woodruff2014capability', 'illustrative citekey documented in CONTRIBUTING.md'],
+// Illustrative keys that are deliberately absent from the bibliography, and where they may appear.
+const CITATION_EXAMPLES = new Map([
+  ['woodruff2014capability', 'CONTRIBUTING.md'],
 ]);
+const REGULAR_MODES = new Set(['100644', '100755']);
+const OPEN_FLAGS =
+  fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0);
 
 const errors = [];
+const errorPositions = new Set();
 let checkedLinks = 0;
 let checkedCitationTokens = 0;
+let checkedCiteKeys = 0;
+
+class InputError extends Error {}
 
 function compareText(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
 function addError(file, line, column, kind, message) {
+  const key = `${file}\0${line}\0${column}\0${kind}`;
+  if (kind === 'citation' && errorPositions.has(key)) return;
+  errorPositions.add(key);
   errors.push({ file, line, column, kind, message });
 }
 
-function trackedPaths() {
-  const result = spawnSync('git', ['-C', ROOT, 'ls-files', '-z'], {
+function trackedEntries() {
+  const result = spawnSync('git', ['-C', ROOT, 'ls-files', '--stage', '-z'], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     windowsHide: true,
@@ -40,26 +79,104 @@ function trackedPaths() {
     throw new Error(`git ls-files failed${detail ? `: ${detail}` : ''}`);
   }
 
-  return result.stdout.split('\0').filter(Boolean).sort(compareText);
+  const modes = new Map();
+  for (const record of result.stdout.split('\0')) {
+    if (!record) continue;
+    const tab = record.indexOf('\t');
+    modes.set(record.slice(tab + 1), record.slice(0, tab).split(' ')[0]);
+  }
+  return [...modes].map(([file, mode]) => ({ file, mode })).sort((a, b) => compareText(a.file, b.file));
 }
 
-function lineStarts(text) {
-  const starts = [0];
-  for (let i = 0; i < text.length; i += 1) {
-    if (text[i] === '\n') starts.push(i + 1);
+// Rejects unsafe index entries; returns the paths that are safe to read.
+function safeTrackedPaths(entries) {
+  const safe = [];
+  for (const { file, mode } of entries) {
+    if (hasUnsafeCharacters(file)) {
+      addError(file, 1, 1, 'path', 'tracked path contains a control or bidirectional character; rename it');
+    } else if (!REGULAR_MODES.has(mode)) {
+      addError(
+        file,
+        1,
+        1,
+        'path',
+        `Git index mode ${mode} is not a regular file; symbolic links and submodules are not allowed`,
+      );
+    } else {
+      safe.push(file);
+    }
   }
-  return starts;
+  return safe;
 }
 
-function positionAt(starts, index) {
-  let low = 0;
-  let high = starts.length - 1;
-  while (low <= high) {
-    const middle = Math.floor((low + high) / 2);
-    if (starts[middle] <= index) low = middle + 1;
-    else high = middle - 1;
+const directoryChecks = new Map();
+
+// True when directory (repository-relative) is a real directory, not a symbolic link.
+function directoryIsReal(directory) {
+  if (!directoryChecks.has(directory)) {
+    let problem = null;
+    try {
+      const stat = fs.lstatSync(path.join(ROOT, ...directory.split('/')));
+      if (stat.isSymbolicLink()) problem = 'is a symbolic link in the working tree';
+      else if (!stat.isDirectory()) problem = 'is not a directory in the working tree';
+    } catch (error) {
+      problem = `cannot be inspected (${error.code ?? error.message})`;
+    }
+    if (problem) addError(directory, 1, 1, 'path', `directory ${problem}; symbolic links are not followed`);
+    directoryChecks.set(directory, problem === null);
   }
-  return { line: high + 1, column: index - starts[high] + 1 };
+  return directoryChecks.get(directory);
+}
+
+// True when every directory above file is a real directory.
+function directoriesAreReal(file) {
+  const parts = file.split('/').slice(0, -1);
+  for (let depth = 1; depth <= parts.length; depth += 1) {
+    if (!directoryIsReal(parts.slice(0, depth).join('/'))) return false;
+  }
+  return true;
+}
+
+// Reads a tracked file as a regular file, never through a symbolic link.
+function readTrackedFile(file) {
+  if (!directoriesAreReal(file)) return null;
+  const fullPath = path.join(ROOT, ...file.split('/'));
+  let descriptor;
+  try {
+    const before = fs.lstatSync(fullPath);
+    if (before.isSymbolicLink()) throw new InputError('is a symbolic link in the working tree');
+    if (!before.isFile()) throw new InputError('is not a regular file in the working tree');
+    descriptor = fs.openSync(fullPath, OPEN_FLAGS);
+    const stat = fs.fstatSync(descriptor);
+    if (!stat.isFile()) throw new InputError('is not a regular file in the working tree');
+    if (stat.size > MAX_INPUT_BYTES) {
+      throw new InputError(`is larger than the ${MAX_INPUT_BYTES}-byte input limit`);
+    }
+    const text = fs.readFileSync(descriptor, 'utf8');
+    const unsafe = unsafeContentIndex(text);
+    if (unsafe !== -1) {
+      const position = positionAt(lineStarts(text), unsafe);
+      addError(
+        file,
+        position.line,
+        position.column,
+        'content',
+        `control or bidirectional character U+${text.charCodeAt(unsafe).toString(16).toUpperCase().padStart(4, '0')}`,
+      );
+    }
+    return text;
+  } catch (error) {
+    const detail =
+      error instanceof InputError
+        ? error.message
+        : error.code === 'ELOOP'
+          ? 'is a symbolic link in the working tree'
+          : `cannot be read (${error.code ?? error.message})`;
+    addError(file, 1, 1, 'path', `${detail}; only regular files are read`);
+    return null;
+  } finally {
+    if (descriptor !== undefined) fs.closeSync(descriptor);
+  }
 }
 
 function parseBibKeys(text) {
@@ -93,312 +210,11 @@ function parseBibKeys(text) {
   return keys;
 }
 
-function maskRange(characters, start, end) {
-  for (let i = start; i < end; i += 1) {
-    if (characters[i] !== '\r' && characters[i] !== '\n') characters[i] = ' ';
-  }
-}
-
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function maskFencedCode(text) {
-  const characters = text.split('');
-  let fence = null;
-  let offset = 0;
-
-  while (offset < text.length) {
-    const newline = text.indexOf('\n', offset);
-    const nextOffset = newline === -1 ? text.length : newline + 1;
-    let contentEnd = newline === -1 ? text.length : newline;
-    if (contentEnd > offset && text[contentEnd - 1] === '\r') contentEnd -= 1;
-    const line = text.slice(offset, contentEnd);
-
-    if (fence) {
-      const closing = new RegExp(
-        `^[ \\t]{0,3}${escapeRegExp(fence.character)}{${fence.length},}[ \\t]*$`,
-      );
-      maskRange(characters, offset, nextOffset);
-      if (closing.test(line)) fence = null;
-    } else {
-      const opening = /^[ \t]{0,3}(`{3,}|~{3,})/.exec(line);
-      if (opening) {
-        fence = { character: opening[1][0], length: opening[1].length };
-        maskRange(characters, offset, nextOffset);
-      }
-    }
-
-    offset = nextOffset;
-  }
-
-  return characters.join('');
-}
-
-function isEscaped(text, index) {
-  let backslashes = 0;
-  for (let i = index - 1; i >= 0 && text[i] === '\\'; i -= 1) {
-    backslashes += 1;
-  }
-  return backslashes % 2 === 1;
-}
-
-function backtickRun(text, index) {
-  let end = index;
-  while (text[end] === '`') end += 1;
-  return end - index;
-}
-
-function normalizeCodeSpan(content) {
-  let normalized = content.replace(/\r\n|\r|\n/g, ' ');
-  if (
-    normalized.startsWith(' ') &&
-    normalized.endsWith(' ') &&
-    /[^ ]/.test(normalized)
-  ) {
-    normalized = normalized.slice(1, -1);
-  }
-  return normalized;
-}
-
-function maskInlineCode(text, visibleText, onSpan) {
-  const characters = visibleText.split('');
-  let index = 0;
-
-  while (index < visibleText.length) {
-    if (visibleText[index] !== '`' || isEscaped(visibleText, index)) {
-      index += 1;
-      continue;
-    }
-
-    const delimiterLength = backtickRun(visibleText, index);
-    let search = index + delimiterLength;
-    let closing = -1;
-    while (search < visibleText.length) {
-      search = visibleText.indexOf('`', search);
-      if (search === -1) break;
-      const runLength = backtickRun(visibleText, search);
-      if (!isEscaped(visibleText, search) && runLength === delimiterLength) {
-        closing = search;
-        break;
-      }
-      search += runLength;
-    }
-
-    if (closing === -1) {
-      index += delimiterLength;
-      continue;
-    }
-
-    onSpan(
-      normalizeCodeSpan(text.slice(index + delimiterLength, closing)),
-      index + delimiterLength,
-    );
-    const end = closing + delimiterLength;
-    maskRange(characters, index, end);
-    index = end;
-  }
-
-  return characters.join('');
-}
-
-function findClosingBracket(text, opening) {
-  let depth = 1;
-  for (let index = opening + 1; index < text.length; index += 1) {
-    if (isEscaped(text, index)) continue;
-    if (text[index] === '[') depth += 1;
-    if (text[index] === ']') {
-      depth -= 1;
-      if (depth === 0) return index;
-    }
-  }
-  return -1;
-}
-
-function skipWhitespace(text, index) {
-  while (index < text.length && /\s/.test(text[index])) index += 1;
-  return index;
-}
-
-function finishInlineLink(text, index) {
-  index = skipWhitespace(text, index);
-  if (text[index] === ')') return index + 1;
-
-  const titleDelimiter = text[index];
-  if (titleDelimiter === '"' || titleDelimiter === "'") {
-    index += 1;
-    while (index < text.length) {
-      if (text[index] === titleDelimiter && !isEscaped(text, index)) {
-        index = skipWhitespace(text, index + 1);
-        return text[index] === ')' ? index + 1 : -1;
-      }
-      index += 1;
-    }
-    return -1;
-  }
-
-  if (titleDelimiter === '(') {
-    index += 1;
-    while (index < text.length) {
-      if (text[index] === ')' && !isEscaped(text, index)) {
-        index = skipWhitespace(text, index + 1);
-        return text[index] === ')' ? index + 1 : -1;
-      }
-      index += 1;
-    }
-  }
-  return -1;
-}
-
-function parseInlineDestination(text, openingParen) {
-  let index = skipWhitespace(text, openingParen + 1);
-
-  if (text[index] === '<') {
-    const targetStart = index + 1;
-    index = targetStart;
-    while (index < text.length && text[index] !== '\n') {
-      if (text[index] === '>' && !isEscaped(text, index)) {
-        const end = finishInlineLink(text, index + 1);
-        if (end !== -1) {
-          return { targetStart, targetEnd: index, end };
-        }
-        return null;
-      }
-      index += 1;
-    }
-    return null;
-  }
-
-  const targetStart = index;
-  let depth = 0;
-  while (index < text.length) {
-    const character = text[index];
-    if (character === '\\') {
-      index += 2;
-      continue;
-    }
-    if (character === '(') {
-      depth += 1;
-      index += 1;
-      continue;
-    }
-    if (character === ')') {
-      if (depth === 0) {
-        return { targetStart, targetEnd: index, end: index + 1 };
-      }
-      depth -= 1;
-      index += 1;
-      continue;
-    }
-    if (/\s/.test(character) && depth === 0) {
-      const end = finishInlineLink(text, index);
-      if (end !== -1) return { targetStart, targetEnd: index, end };
-      return null;
-    }
-    index += 1;
-  }
-  return null;
-}
-
-function extractInlineLinks(text, originalText, onLink) {
-  let index = 0;
-  while (index < text.length) {
-    if (text[index] !== '[' || isEscaped(text, index)) {
-      index += 1;
-      continue;
-    }
-
-    const closingBracket = findClosingBracket(text, index);
-    if (closingBracket === -1 || text[closingBracket + 1] !== '(') {
-      index += 1;
-      continue;
-    }
-
-    const destination = parseInlineDestination(text, closingBracket + 1);
-    if (!destination) {
-      index = closingBracket + 1;
-      continue;
-    }
-
-    onLink(
-      originalText.slice(destination.targetStart, destination.targetEnd),
-      destination.targetStart,
-    );
-    index = destination.end;
-  }
-}
-
-function parseReferenceDestination(text, start) {
-  let index = start;
-  while (text[index] === ' ' || text[index] === '\t') index += 1;
-  if (text[index] === '<') {
-    const targetStart = index + 1;
-    index = targetStart;
-    while (index < text.length && text[index] !== '\r' && text[index] !== '\n') {
-      if (text[index] === '>' && !isEscaped(text, index)) {
-        return { targetStart, targetEnd: index };
-      }
-      index += 1;
-    }
-    return null;
-  }
-
-  const targetStart = index;
-  let depth = 0;
-  while (index < text.length) {
-    const character = text[index];
-    if (character === '\\') {
-      index += 2;
-      continue;
-    }
-    if (character === '(') depth += 1;
-    else if (character === ')' && depth > 0) depth -= 1;
-    else if ((character === ' ' || character === '\t' || character === '\r') && depth === 0) {
-      break;
-    } else if (character === '\n') {
-      break;
-    }
-    index += 1;
-  }
-
-  return index === targetStart ? null : { targetStart, targetEnd: index };
-}
-
-function extractReferenceLinks(text, originalText, onLink) {
-  let offset = 0;
-  while (offset < text.length) {
-    const newline = text.indexOf('\n', offset);
-    const end = newline === -1 ? text.length : newline;
-    const line = text.slice(offset, end);
-    const definition = /^[ \t]{0,3}\[([^\]\r\n]+)\]:/.exec(line);
-    if (definition && !definition[1].startsWith('^')) {
-      const destination = parseReferenceDestination(
-        text,
-        offset + definition[0].length,
-      );
-      if (destination && destination.targetStart <= end) {
-        onLink(
-          originalText.slice(destination.targetStart, destination.targetEnd),
-          destination.targetStart,
-        );
-      }
-    }
-    offset = newline === -1 ? text.length : newline + 1;
-  }
-}
-
-function firstUnescaped(text, characters) {
-  for (let index = 0; index < text.length; index += 1) {
-    if (characters.includes(text[index]) && !isEscaped(text, index)) return index;
-  }
-  return -1;
-}
-
-function unescapeMarkdownDestination(target) {
-  return target.replace(
-    /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g,
-    '$1',
-  );
+// Removes trailing slashes in linear time (a /\/+$/ regex rescans each slash run).
+function trimTrailingSlashes(value) {
+  let end = value.length;
+  while (end > 1 && value[end - 1] === '/') end -= 1;
+  return value.slice(0, end);
 }
 
 function repositoryPath(sourceFile, target) {
@@ -408,7 +224,7 @@ function repositoryPath(sourceFile, target) {
     : path.posix.normalize(
         path.posix.join(path.posix.dirname(sourceFile), normalizedTarget),
       );
-  return resolved.length > 1 ? resolved.replace(/\/+$/, '') : resolved;
+  return trimTrailingSlashes(resolved);
 }
 
 function trackedDirectories(files) {
@@ -432,18 +248,21 @@ function validateLink(
   directories,
 ) {
   const target = rawTarget.trim();
-  if (!target || target.startsWith('#')) return;
+  if (!target || target.startsWith('#') || isExternalTarget(target)) return;
 
-  const schemeTarget = unescapeMarkdownDestination(target);
-  if (
-    /^(?:https?:|mailto:)/i.test(schemeTarget) ||
-    /^[A-Za-z][A-Za-z0-9+.-]*:/.test(schemeTarget) ||
-    schemeTarget.startsWith('//')
-  ) {
+  checkedLinks += 1;
+  const position = positionAt(starts, targetIndex);
+  if (sourceFile.startsWith('wiki/') && classifyWikiTarget(target).kind === 'unsupported') {
+    addError(
+      sourceFile,
+      position.line,
+      position.column,
+      'link',
+      `${JSON.stringify(rawTarget)} is not a form the generated GitHub wiki supports; link wiki pages as NN-Page.md[#anchor] and other repository files as ../path`,
+    );
     return;
   }
 
-  checkedLinks += 1;
   let pathTarget = target;
   const fragment = firstUnescaped(pathTarget, '#');
   if (fragment !== -1) pathTarget = pathTarget.slice(0, fragment);
@@ -451,7 +270,6 @@ function validateLink(
   if (query !== -1) pathTarget = pathTarget.slice(0, query);
   pathTarget = unescapeMarkdownDestination(pathTarget);
 
-  const position = positionAt(starts, targetIndex);
   let decodedTarget;
   try {
     decodedTarget = decodeURIComponent(pathTarget);
@@ -500,24 +318,69 @@ function validateLink(
   }
 }
 
-function validateMarkdown(file, citekeys, files, directories) {
-  const text = fs.readFileSync(path.join(ROOT, ...file.split('/')), 'utf8');
-  const starts = lineStarts(text);
-  const withoutFences = maskFencedCode(text);
-  const withoutCode = maskInlineCode(text, withoutFences, (token, tokenIndex) => {
-    if (!CITATION_TOKEN.test(token)) return;
-    checkedCitationTokens += 1;
-    if (citekeys.has(token) || CITATION_ALLOWLIST.has(token)) return;
+function checkCitekey(file, starts, token, tokenIndex, citekeys, label) {
+  if (citekeys.has(token) || CITATION_EXAMPLES.get(token) === file) return;
+  const position = positionAt(starts, tokenIndex);
+  addError(
+    file,
+    position.line,
+    position.column,
+    'citation',
+    `${label} ${JSON.stringify(token)} is not in ${BIB_PATH}`,
+  );
+}
 
-    const position = positionAt(starts, tokenIndex);
+// Validates every key in a table column headed "Cite"; the keys must be inline code.
+function validateCiteColumns(file, text, visibleText, starts, citekeys) {
+  const { cells, unsupported } = citeCells(visibleText);
+  for (const header of unsupported) {
+    const position = positionAt(starts, header.start);
     addError(
       file,
       position.line,
       position.column,
       'citation',
-      `citation-like token ${JSON.stringify(token)} is not in ${BIB_PATH}`,
+      'a table with a "Cite" column must not be indented four or more columns, nested in a list item, or continued across block-quote levels, so that its citekeys can be checked; use a fenced code block for examples',
     );
+  }
+  for (const cell of cells) {
+    const original = text.slice(cell.start, cell.start + cell.length);
+    const spans = [...original.matchAll(/`([^`]+)`/g)];
+    const position = positionAt(starts, cell.start);
+    if (spans.length === 0 || original.replace(/`[^`]+`/g, '').replace(/[\s,;]/g, '') !== '') {
+      addError(
+        file,
+        position.line,
+        position.column,
+        'citation',
+        'a "Cite" cell must list only inline-code citekeys separated by commas',
+      );
+      continue;
+    }
+    for (const span of spans) {
+      const key = span[1].trim();
+      checkedCiteKeys += 1;
+      checkCitekey(
+        file,
+        starts,
+        key,
+        cell.start + span.index + 1 + span[1].indexOf(key),
+        citekeys,
+        '"Cite" key',
+      );
+    }
+  }
+}
+
+function validateMarkdown(file, text, citekeys, files, directories) {
+  const starts = lineStarts(text);
+  const withoutFences = maskFencedCode(text);
+  const withoutCode = maskInlineCode(text, withoutFences, (token, tokenIndex) => {
+    if (!isCitationToken(token)) return;
+    checkedCitationTokens += 1;
+    checkCitekey(file, starts, token, tokenIndex, citekeys, 'citation-like token');
   });
+  validateCiteColumns(file, text, withoutFences, starts, citekeys);
 
   const onLink = (target, targetIndex) =>
     validateLink(file, target, targetIndex, starts, files, directories);
@@ -526,19 +389,25 @@ function validateMarkdown(file, citekeys, files, directories) {
 }
 
 try {
-  const paths = trackedPaths();
-  const files = new Set(paths);
-  const directories = trackedDirectories(paths);
-  const markdownFiles = paths.filter((file) => /\.(?:md|markdown)$/i.test(file));
+  const entries = trackedEntries();
+  const files = new Set(entries.map((entry) => entry.file));
+  const directories = trackedDirectories(files);
+  const readable = safeTrackedPaths(entries);
+  const markdownFiles = readable.filter((file) => /\.(?:md|markdown)$/i.test(file));
 
-  if (!files.has(BIB_PATH)) {
-    addError(BIB_PATH, 1, 1, 'bibliography', 'BibTeX master is not tracked');
+  if (entries.some((entry) => entry.file.startsWith('wiki/'))) directoryIsReal('wiki');
+
+  let citekeys = new Set();
+  if (!readable.includes(BIB_PATH)) {
+    if (!files.has(BIB_PATH)) addError(BIB_PATH, 1, 1, 'bibliography', 'BibTeX master is not tracked');
+  } else {
+    const bibText = readTrackedFile(BIB_PATH);
+    if (bibText !== null) citekeys = parseBibKeys(bibText);
   }
 
-  const bibText = fs.readFileSync(path.join(ROOT, ...BIB_PATH.split('/')), 'utf8');
-  const citekeys = parseBibKeys(bibText);
   for (const file of markdownFiles) {
-    validateMarkdown(file, citekeys, files, directories);
+    const text = readTrackedFile(file);
+    if (text !== null) validateMarkdown(file, text, citekeys, files, directories);
   }
 
   errors.sort(
@@ -554,17 +423,17 @@ try {
     console.error(`corpus validation failed with ${errors.length} error(s):`);
     for (const error of errors) {
       console.error(
-        `${error.file}:${error.line}:${error.column}: ${error.kind}: ${error.message}`,
+        escapeControl(`${error.file}:${error.line}:${error.column}: ${error.kind}: ${error.message}`),
       );
     }
     process.exitCode = 1;
   } else {
     console.log(
-      `corpus validation passed: ${markdownFiles.length} Markdown files, ${citekeys.size} citekeys, ${checkedLinks} local links, ${checkedCitationTokens} citation-like tokens`,
+      `corpus validation passed: ${markdownFiles.length} Markdown files, ${citekeys.size} citekeys, ${checkedLinks} local links, ${checkedCitationTokens} citation-like tokens, ${checkedCiteKeys} "Cite" keys`,
     );
   }
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
-  console.error(`corpus validation failed: ${message}`);
+  console.error(`corpus validation failed: ${escapeControl(message)}`);
   process.exitCode = 1;
 }

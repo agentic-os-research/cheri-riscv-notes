@@ -11,8 +11,9 @@ Run from the repository root before committing. Stage new files first: the corpu
 and the diff check see only tracked files.
 
 ```sh
-for file in automation/*.mjs; do node --check "$file"; done
+for file in automation/*.mjs automation/tests/*.mjs; do node --check "$file"; done
 node automation/validate-corpus.mjs
+node --test automation/tests/*.test.mjs
 wiki_out="$(mktemp -d)"
 node automation/build-wiki.mjs "$wiki_out" agentic-os-research/cheri-riscv-notes
 rm -rf -- "$wiki_out"
@@ -31,4 +32,6 @@ git diff HEAD --check
 - Record AI assistance in the README's "How this was made" section: name the models used and
   the human-review status, and call any non-public model `unlisted`.
 - Update [`meta/handoff.md`](../meta/handoff.md) when the project state changes.
-- Pushing, publication, licensing, and D4 decisions belong to the responsible human.
+- Pushing, publication, licensing, and D4 decisions belong to the responsible human. Prepare a
+  GitHub wiki update only with `automation/prepare-wiki.mjs`, which stages it without committing
+  or pushing; never run the commit or push it prints.

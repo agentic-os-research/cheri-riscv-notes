@@ -6,8 +6,8 @@ and navigable**.
 ## Golden rules
 
 1. **Cite everything.** Every non-obvious factual claim must reference an entry in
-   [`references/references.bib`](references/references.bib) via its citekey, e.g.
-   `[watson2015cheri]`.
+   [`references/references.bib`](references/references.bib) by its citekey in inline code, e.g.
+   `watson2015cheri`.
 2. **No fabricated sources.** If you cannot verify a source, mark it `[UNVERIFIED]` and add
    it to the missing-docs list in [`meta/status.md`](meta/status.md) rather than asserting it.
 3. **Score RISC-V relevance.** For each reference, note relevance to CHERI-RISC-V on a 0–3
@@ -60,3 +60,13 @@ committed.
 
 - Small, focused commits with descriptive messages.
 - Update [`meta/status.md`](meta/status.md) when you close out a phase or find a gap.
+- Run `node automation/validate-corpus.mjs` before committing. It checks local links, every
+  citekey in a table `Cite` column, and inline-code tokens shaped like a dated citekey
+  (`watson2015cheri`). It cannot tell a yearless key in prose (`riscv_cheri_spec`) from
+  ordinary code, so check those by hand. Keep tables with a `Cite` column at the top level or
+  in a block quote (indented at most three columns); the validator rejects `Cite` tables it
+  cannot check, such as ones indented as code, so use a fenced code block for examples. Start
+  HTML blocks at the left margin: the validator treats a less indented line after an indented
+  HTML block as Markdown again, so it checks rather than skips a table there. In
+  `wiki/` pages, link other pages as `NN-Page.md[#anchor]` and other repository files as
+  `../path`, the forms the generated GitHub wiki supports.
