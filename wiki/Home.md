@@ -5,18 +5,13 @@ Welcome. This wiki organizes the CHERI research and engineering landscape, with 
 focus on **CHERI-RISC-V**. It is built to be both a practical reference and the working
 corpus for an academic SoK / literature review.
 
-**Disclaimer:** This wiki is **independently developed** as part of
-[agentic-os-research](https://github.com/agentic-os-research). It is **not an official
-resource** of the CHERI project (University of Cambridge / SRI International), RISC-V
-International, the CHERI Alliance, or any other upstream organization or vendor, and is not
-affiliated with or endorsed by them. For the primary upstream CHERI project site, see the
-[Cambridge CTSRD group](https://www.cl.cam.ac.uk/research/security/ctsrd/).
-
-*It is also an exercise in agentic systems engineering: producing and maintaining an SoK with
+It is also an exercise in agentic systems engineering: producing and maintaining an SoK with
 AI agents working under human direction, where a human approves every reference before it
 enters the bibliography. To see how, start with
 [How this was made](../README.md#how-this-was-made) in the main repository; the
-[handoff briefing](../meta/handoff.md) describes the working process.*
+[handoff briefing](../meta/handoff.md) describes the working process.
+
+Note: this wiki is independently developed and not an official project resource.
 
 ## Table of contents
 
