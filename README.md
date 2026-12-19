@@ -5,6 +5,12 @@
 > the working corpus for an academic **Systematization-of-Knowledge (SoK)** / literature
 > review.
 
+**Disclaimer:** This repository is **independently developed** as part of
+[agentic-os-research](https://github.com/agentic-os-research). It is **not an official
+resource** of the CHERI project (University of Cambridge / SRI International), RISC-V
+International, the CHERI Alliance, or any other upstream organization or vendor, and is not
+affiliated with or endorsed by them.
+
 CHERI is a hardware–software architecture, developed by the **University of Cambridge
 Computer Laboratory** and **SRI International**, that extends conventional ISAs with
 *architectural capabilities* to provide fine-grained memory protection and scalable
@@ -116,14 +122,18 @@ wiki-publication tooling and corrected internal inconsistencies in the SoK and w
 unlisted model reviewed those changes. claude-opus-5.5 then checked every bibliography DOI
 against Crossref and DataCite, corrected the entries and the claims that depended on them,
 merged two duplicate entries, settled the access-control taxonomy, and extended the citation
-checks; gpt-6.2-sol reviewed that work. The original corpus predates these records. No
-reference enters the bibliography without human approval, and known metadata and verification
-gaps are tracked in [`meta/status.md`](meta/status.md). Human review: partial.
+checks; gpt-6.2-sol reviewed that work. An unlisted model added the independent-development
+disclaimers to this README and the wiki landing page. The original corpus predates these
+records. No reference enters the bibliography without human approval, and known metadata and
+verification gaps are tracked in [`meta/status.md`](meta/status.md). Human review: partial.
 
 ## Disclaimer & license
 
-An independent, community-oriented knowledge base. Original prose and documentation are
-licensed under **CC BY 4.0** and code/automation scripts under the **GNU General Public
-License, version 3 only (GPL-3.0-only)**; "CHERI", "Morello", "CHERIoT", "RISC-V", and
-related marks belong to their respective owners. See [`LICENSE`](LICENSE),
+This is an independently developed, community-oriented knowledge base. It is **not an
+official resource** of the CHERI project (University of Cambridge / SRI International),
+RISC-V International, the CHERI Alliance, or any other upstream organization or vendor, and
+is not affiliated with or endorsed by them. Original prose and documentation are licensed
+under **CC BY 4.0** and code/automation scripts under the **GNU General Public License,
+version 3 only (GPL-3.0-only)**; "CHERI", "Morello", "CHERIoT", "RISC-V", and related
+marks belong to their respective owners. See [`LICENSE`](LICENSE),
 [`LICENSE-CODE`](LICENSE-CODE), and [`LICENSE-NOTES.md`](LICENSE-NOTES.md).
